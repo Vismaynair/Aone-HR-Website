@@ -6,7 +6,7 @@ const SERVICES=[['Permanent Staffing','Full-time hires across operations, sales,
 const INDUSTRIES=['Logistics & Transportation','Freight Forwarding','Shipping & Maritime','NVOCC','Supply Chain & Distribution','Warehousing & 3PL','Customs Clearance & EXIM','Pharmaceutical & Healthcare','Manufacturing & Engineering','Industrial & Flexible Packaging','E-commerce & Retail','Courier & Express Services','Import & Export','FMCG','Corporate Services & Professional Services'];
 // Client logos for the conveyor belt. To show a real logo, save it in assets/clients/ (PNG or SVG, transparent background)
 // and replace the name with its file name, e.g. 'geodis.png'. Names without a file extension show as text tiles.
-const CLIENTS=['logisteed.png','abrao-group.png','geodis.png','ontime.png','alonso.png','cliffline.png','goodrich.png','master-group.png','pentagon-freight.png','navio.png','Ontime International','connect-cargo.png','global-logistics.png','sar.png','worldwide.png','skyways-group.png'];
+const CLIENTS=['logisteed.png','abrao-group.png','geodis.png','ontime.png','alonso.png','cliffline.png','goodrich.png','master-group.png','pentagon-freight.png','navio.png','connect-cargo.png','global-logistics.png','sar.png','worldwide.png','skyways-group.png'];
 const here=location.pathname.split('/').pop()||'index.html';
 const $=s=>document.querySelector(s);
 $('#hd').innerHTML=`<header><div class="wrap nav"><a href="index.html"><img class="lg" src="assets/logo.png" alt="Aone HR Services"><img class="lw" src="assets/logo-white.png" alt="" aria-hidden="true"></a><button id="mb" aria-label="Menu">&#9776;</button><nav id="nv">${PAGES.map(([u,t])=>`<a href="${u}" class="${u==here?'on':''}${u=='hire.html'?' btn':''}">${t}</a>`).join('')}</nav></div></header>`;
