@@ -1,4 +1,7 @@
+document.documentElement.classList.add('anim');
 const PAGES=[['index.html','Home'],['services.html','Services'],['industries.html','Industries'],['about.html','About'],['team.html','Team'],['hire.html','Hire & Get Hired'],['contact.html','Contact']];
+const ICONS=['<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>','<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>','<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0M14 14.5a7 7 0 0 1 8 5.5"/>','<path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h2"/>','<path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>'];
+const icon=i=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i%ICONS.length]}</svg></span>`;
 const SERVICES=[['Permanent Staffing','Full-time hires across operations, sales, documentation and support roles.'],['Executive & Leadership Hiring','Senior and managerial hires, handled with confidentiality.'],['Bulk & Volume Hiring','Many roles filled at once for warehouses, terminals and branches.'],['Contract Staffing','Temporary and project-based teams for peak seasons.'],['HR Consulting','Help with job descriptions, screening and hiring processes.']];
 const INDUSTRIES=['Logistics & Transportation','Freight Forwarding','Shipping & Maritime','NVOCC','Supply Chain & Distribution','Warehousing & 3PL','Customs Clearance & EXIM','Pharmaceutical & Healthcare','Manufacturing & Engineering','Industrial & Flexible Packaging','E-commerce & Retail','Courier & Express Services','Import & Export','FMCG','Corporate Services & Professional Services'];
 // To show real logos, replace a name with an <img> tag, e.g. '<img src="assets/clients/geodis.png" alt="Geodis" height="36">'
@@ -10,9 +13,17 @@ if(here=='index.html'){document.body.classList.add('home');const hd=document.que
 $('#mb').onclick=()=>$('#nv').classList.toggle('open');
 $('#ft').innerHTML=`<footer><div class="wrap"><div class="grid"><div><img src="assets/logo.png" alt="" height="44" style="background:#fff;padding:4px 8px;border-radius:6px"><p style="margin-top:10px">Connecting talent with opportunity.</p></div><div><h4>Pages</h4>${PAGES.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div><div><h4>Contact</h4><a href="tel:+918433832709">8433832709</a><a href="mailto:sales@aonehr.in">sales@aonehr.in</a><p>Seawoods, Navi Mumbai 400706</p><a href="https://www.linkedin.com/in/aonehr-services-smithaa-nair-b9736317" target="_blank" rel="noopener">LinkedIn</a></div></div><p class="copy">&copy; ${new Date().getFullYear()} Aone HR Services. All rights reserved.</p></div></footer>`;
 const put=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
-put('sv',SERVICES.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join(''));
+put('sv',SERVICES.map(([t,d],i)=>`<div class="card">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join(''));
 put('ind',INDUSTRIES.map(i=>`<div class="tile">${i}</div>`).join(''));
 const L=CLIENTS.map(c=>`<div class="logo">${c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('form[data-tab]').forEach(f=>f.hidden=f.dataset.tab!=b.dataset.t)});
 if(location.hash=='#candidate'){const b=document.querySelector('[data-t=candidate]');if(b)b.click()}
+
+// Hero headline: wrap each word so it can rise in one after another
+document.querySelectorAll('.split').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ')});
+// Fade and slide content up as it scrolls into view; cards in a row follow each other
+const RV='section h2,section .sub,.card,.tile,details,.belt,.pg h1,.pg p,.tabs,form,.cta .btn';
+const items=[...document.querySelectorAll(RV)].filter(e=>!e.closest('.hero'));
+items.forEach(e=>{e.classList.add('rv');const p=e.parentElement;if(p.classList.contains('grid'))e.style.setProperty('--d',[...p.children].indexOf(e)%4*0.1+'s')});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.removeProperty('--d'),1500)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(e=>io.observe(e))}else items.forEach(e=>e.classList.add('in'));
