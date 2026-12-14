@@ -51,6 +51,5 @@ for(let i=0;i<steps.length;i++){
  if(mobile()){road.style.setProperty('--p',i/(steps.length-1));await wait(i?1100:300)}
  else{await drive(prev,at[i],i?1500:700);prev=at[i]}
  steps[i].classList.add('lit');await wait(600)}
-if(!mobile())await drive(prev,L,600);
 road.classList.add('done');lightAll();if(!mobile())for(;;){await drive(0,L,9000,true);await wait(400)}};
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.2});io.observe(road)})();
