@@ -237,5 +237,4 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 .recruit h2{color:var(--red)}
 .recruit h2::after{background:#fff}
 /* steps 4 to 6 drop in from above as the dot reaches them */
-.r-step:nth-child(n+4):not(.lit) .r-card{transform:translateY(-28px)}
-.r-step:nth-child(n+4) .r-card{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.r-step:nth-child(n+4):not(.lit) .r-card{transform:translateY(-8px)}
