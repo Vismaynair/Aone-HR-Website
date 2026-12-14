@@ -18,6 +18,10 @@ put('ind',INDUSTRIES.map(i=>`<div class="tile">${i}</div>`).join(''));
 const L=CLIENTS.map(c=>`<div class="logo">${c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('form[data-tab]').forEach(f=>f.hidden=f.dataset.tab!=b.dataset.t)});
+// Forms are sent by FormSubmit (emails sales@aonehr.in). After sending, show our own thank-you page.
+document.querySelectorAll('input[name="_next"]').forEach(i=>i.value=new URL('thanks.html',location.href).href);
+// FormSubmit accepts attachments up to 10 MB in total.
+document.querySelectorAll('input[type="file"]').forEach(i=>i.onchange=()=>{const f=i.files[0];i.setCustomValidity(f&&f.size>10*1024*1024?'Please attach a file smaller than 10 MB.':'')});
 if(location.hash=='#candidate'){const b=document.querySelector('[data-t=candidate]');if(b)b.click()}
 
 // Hero headline: wrap each word so it can rise in one after another
