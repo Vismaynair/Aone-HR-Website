@@ -39,17 +39,18 @@ const steps=[...road.querySelectorAll('.r-step')],fill=road.querySelector('.r-fi
 const STOPS=[[200,70],[600,70],[1000,70],[1000,310],[600,310],[200,310]];
 const L=base.getTotalLength();
 const at=[];STOPS.forEach(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=2){const pt=base.getPointAtLength(l),d=(pt.x-x)**2+(pt.y-y)**2;if(d<bd){bd=d;best=l}}at.push(best)});
-const place=l=>{const pt=base.getPointAtLength(l);car.style.left=pt.x/12+'%';car.style.top=`calc(var(--top) + ${pt.y}px)`;fill.style.strokeDashoffset=1-l/L};
+const moveCar=l=>{const pt=base.getPointAtLength(l);car.style.left=pt.x/12+'%';car.style.top=`calc(var(--top) + ${pt.y}px)`};
+const place=l=>{moveCar(l);fill.style.strokeDashoffset=1-l/L};
 const mobile=()=>matchMedia('(max-width:820px)').matches;
 const lightAll=()=>{steps.forEach(s=>s.classList.add('lit'));fill.style.strokeDashoffset=0;road.style.setProperty('--p',1);road.classList.add('done')};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){lightAll();return}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const drive=(from,to,ms)=>new Promise(res=>{const t0=performance.now();const f=now=>{const k=Math.min((now-t0)/ms,1),e=k<.5?2*k*k:1-(-2*k+2)**2/2;place(from+(to-from)*e);k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+const drive=(from,to,ms,glide)=>new Promise(res=>{const t0=performance.now();const f=now=>{const k=Math.min((now-t0)/ms,1),e=glide?k:k<.5?2*k*k:1-(-2*k+2)**2/2;glide?moveCar(from+(to-from)*e):place(from+(to-from)*e);k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
 const run=async()=>{road.classList.add('go');let prev=0;place(0);await wait(400);
 for(let i=0;i<steps.length;i++){
  if(mobile()){road.style.setProperty('--p',i/(steps.length-1));await wait(i?1100:300)}
  else{await drive(prev,at[i],i?1500:700);prev=at[i]}
  steps[i].classList.add('lit');await wait(600)}
 if(!mobile())await drive(prev,L,600);
-road.classList.add('done');lightAll()};
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});io.observe(road)})();
+road.classList.add('done');lightAll();if(!mobile())for(;;){await drive(0,L,9000,true);await wait(400)}};
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.2});io.observe(road)})();
