@@ -239,22 +239,16 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 /* steps 4 to 6 drop in from above as the dot reaches them */
 .r-step:nth-child(n+4):not(.lit) .r-card{transform:translateY(-8px)}
 
-/* ---------- Client logos conveyor belt ---------- */
-.clients-strip{background:#fff;padding:20px 0 80px}
-.strip-label{text-align:center;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7a84a8;margin-bottom:22px}
-.conveyor{position:relative;max-width:1240px;margin:0 auto;padding:0 20px}
-.clients-strip .belt{overflow:hidden;padding:6px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.clients-strip .track{gap:18px;animation:conveyor 40s linear infinite}
+/* ---------- Client logos card (floats over the edge into How we recruit) ---------- */
+.clients-strip{position:relative;z-index:4;padding:0;margin-bottom:-70px;background:transparent}
+.clients-card{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:28px;background:#fff;border-radius:16px;border-left:6px solid var(--red);box-shadow:0 18px 44px rgba(27,43,107,.16);padding:26px 0 26px 34px;overflow:hidden}
+.clients-strip .clients-title{font-size:26px;line-height:1.25;color:var(--navy);margin:0;font-weight:700}
+.clients-strip .clients-title::after{display:none}
+.clients-strip .belt{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.clients-strip .track{gap:56px;align-items:center;animation:belt 38s linear infinite}
 .clients-strip .belt:hover .track{animation-play-state:paused}
-@keyframes conveyor{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.clients-strip .logo{display:flex;align-items:center;justify-content:center;min-width:170px;height:70px;padding:0 26px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--navy);font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(27,43,107,.08);transition:transform .25s,box-shadow .25s,color .25s}
-.clients-strip .logo:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(27,43,107,.14);color:var(--red)}
-.clients-strip .logo img{max-height:42px;max-width:150px;width:auto;display:block;filter:grayscale(1);opacity:.8;transition:filter .25s,opacity .25s}
-.clients-strip .logo:hover img{filter:none;opacity:1}
-.conveyor-band{position:relative;height:14px;margin:0 6px;border-radius:7px;background:repeating-linear-gradient(135deg,#1b2b6b 0 12px,#2a3c86 12px 24px);background-size:34px 14px;animation:band 1.2s linear infinite;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
-@keyframes band{from{background-position:0 0}to{background-position:-34px 0}}
-.roller{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle,#c8cfee 0 3px,#1b2b6b 4px 8px,#3a4c96 9px);box-shadow:0 2px 6px rgba(0,0,0,.25);animation:spin 1.2s linear infinite}
-.roller:first-child{left:-10px}.roller:last-child{right:-10px}
-@keyframes spin{to{transform:rotate(-360deg)}}
-@media(prefers-reduced-motion:reduce){.clients-strip .track,.conveyor-band,.roller{animation:none}}
-@media(max-width:820px){.clients-strip .logo{min-width:140px;height:60px;font-size:14px}}
+.clients-strip .logo{display:flex;align-items:center;justify-content:center;height:84px;min-width:110px;padding:0;border:0;background:none;color:var(--navy);font-weight:800;font-size:18px;white-space:nowrap}
+.clients-strip .logo img{max-height:72px;max-width:150px;width:auto;display:block}
+.recruit{padding-top:130px}
+@media(prefers-reduced-motion:reduce){.clients-strip .track{animation:none}}
+@media(max-width:820px){.clients-card{grid-template-columns:1fr;gap:14px;padding:22px 0 18px 22px}.clients-strip .clients-title{font-size:21px}.clients-strip .logo{height:64px;font-size:15px}.clients-strip .logo img{max-height:54px}.clients-strip{margin-bottom:-50px}.recruit{padding-top:100px}}
