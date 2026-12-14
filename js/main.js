@@ -29,3 +29,23 @@ items.forEach(e=>{e.classList.add('rv');const p=e.parentElement;if(p.classList.c
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.removeProperty('--d'),1500)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(e=>io.observe(e))}else items.forEach(e=>e.classList.add('in'));
 // Rolling word in headings: each word slides up and the next rolls in from below
 document.querySelectorAll('.rotator').forEach(r=>{const words=r.dataset.words.split('|');const h=r.closest('h1,h2');if(h)h.setAttribute('aria-label',h.textContent.replace(r.textContent,'').trim()+' '+words.join(', '));r.innerHTML=words.map((w,i)=>`<span class="${i?'':'on'}" aria-hidden="true">${w}</span>`).join('');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sp=[...r.children];let i=0;setInterval(()=>{const cur=sp[i];i=(i+1)%sp.length;sp.forEach(x=>x.classList.remove('out'));cur.classList.remove('on');cur.classList.add('out');sp[i].classList.add('on')},1800)});
+// How we recruit: a light travels along the road and each step lights up as it arrives
+(()=>{const road=document.getElementById('road');if(!road)return;
+const steps=[...road.querySelectorAll('.r-step')],fill=road.querySelector('.r-fill'),base=road.querySelector('.r-base'),car=road.querySelector('.r-car'),svg=road.querySelector('svg');
+const STOPS=[[200,40],[600,40],[1000,40],[1000,260],[600,260],[200,260]];
+const L=base.getTotalLength();
+const at=[];STOPS.forEach(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=2){const pt=base.getPointAtLength(l),d=(pt.x-x)**2+(pt.y-y)**2;if(d<bd){bd=d;best=l}}at.push(best)});
+const place=l=>{const pt=base.getPointAtLength(l);car.style.left=pt.x/12+'%';car.style.top=`calc(var(--top) + ${pt.y}px)`;fill.style.strokeDashoffset=1-l/L};
+const mobile=()=>matchMedia('(max-width:820px)').matches;
+const lightAll=()=>{steps.forEach(s=>s.classList.add('lit'));fill.style.strokeDashoffset=0;road.style.setProperty('--p',1);road.classList.add('done')};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){lightAll();return}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const drive=(from,to,ms)=>new Promise(res=>{const t0=performance.now();const f=now=>{const k=Math.min((now-t0)/ms,1),e=k<.5?2*k*k:1-(-2*k+2)**2/2;place(from+(to-from)*e);k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+const run=async()=>{road.classList.add('go');let prev=0;place(0);await wait(400);
+for(let i=0;i<steps.length;i++){
+ if(mobile()){road.style.setProperty('--p',i/(steps.length-1));await wait(i?1100:300)}
+ else{await drive(prev,at[i],i?1500:700);prev=at[i]}
+ steps[i].classList.add('lit');await wait(600)}
+if(!mobile())await drive(prev,L,600);
+road.classList.add('done');lightAll()};
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});io.observe(road)})();
