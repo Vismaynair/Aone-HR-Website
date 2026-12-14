@@ -248,7 +248,7 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 .clients-strip .track{gap:56px;align-items:center;animation:belt 38s linear infinite}
 .clients-strip .belt:hover .track{animation-play-state:paused}
 .clients-strip .logo{display:flex;align-items:center;justify-content:center;height:84px;min-width:110px;padding:0;border:0;background:none;color:var(--navy);font-weight:800;font-size:18px;white-space:nowrap}
-.clients-strip .logo img{max-height:72px;max-width:150px;width:auto;display:block}
+.clients-strip .logo img{max-height:64px;max-width:180px;width:auto;height:auto;display:block}
 .recruit{padding-top:130px}
 @media(prefers-reduced-motion:reduce){.clients-strip .track{animation:none}}
 @media(max-width:820px){.clients-card{grid-template-columns:1fr;gap:14px;padding:22px 0 18px 22px}.clients-strip .clients-title{font-size:21px}.clients-strip .logo{height:64px;font-size:15px}.clients-strip .logo img{max-height:54px}.clients-strip{margin-bottom:-50px}.recruit{padding-top:100px}}

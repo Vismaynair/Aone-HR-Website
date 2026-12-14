@@ -6,7 +6,7 @@ const SERVICES=[['Permanent Staffing','Full-time hires across operations, sales,
 const INDUSTRIES=['Logistics & Transportation','Freight Forwarding','Shipping & Maritime','NVOCC','Supply Chain & Distribution','Warehousing & 3PL','Customs Clearance & EXIM','Pharmaceutical & Healthcare','Manufacturing & Engineering','Industrial & Flexible Packaging','E-commerce & Retail','Courier & Express Services','Import & Export','FMCG','Corporate Services & Professional Services'];
 // Client logos for the conveyor belt. To show a real logo, save it in assets/clients/ (PNG or SVG, transparent background)
 // and replace the name with its file name, e.g. 'geodis.png'. Names without a file extension show as text tiles.
-const CLIENTS=['Logisteed','Abrao','Geodis','Ontime','Alonso','Cliffline','Good rich','Mastermarine','Pentagon','Navio','Ontime International','Connect Cargo','Global Logistics Solutions','Sar Logistics','Worldwide Logistics','Skyways Group'];
+const CLIENTS=['logisteed.png','abrao-group.png','geodis.png','ontime.png','alonso.png','cliffline.png','Good rich','Mastermarine','Pentagon','Navio','Ontime International','Connect Cargo','Global Logistics Solutions','Sar Logistics','Worldwide Logistics','Skyways Group'];
 const here=location.pathname.split('/').pop()||'index.html';
 const $=s=>document.querySelector(s);
 $('#hd').innerHTML=`<header><div class="wrap nav"><a href="index.html"><img class="lg" src="assets/logo.png" alt="Aone HR Services"><img class="lw" src="assets/logo-white.png" alt="" aria-hidden="true"></a><button id="mb" aria-label="Menu">&#9776;</button><nav id="nv">${PAGES.map(([u,t])=>`<a href="${u}" class="${u==here?'on':''}${u=='hire.html'?' btn':''}">${t}</a>`).join('')}</nav></div></header>`;
@@ -16,7 +16,7 @@ $('#ft').innerHTML=`<footer><div class="wrap"><div class="grid"><div><img src="a
 const put=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
 put('sv',SERVICES.map(([t,d],i)=>`<div class="card">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join(''));
 put('ind',INDUSTRIES.map(i=>`<div class="tile">${i}</div>`).join(''));
-const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/i,'').replace(/[-_]/g,' ');
+const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/i,'').replace(/[-_]/g,' ').replace(/\b\w/g,m=>m.toUpperCase());
 const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" loading="lazy">`:c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('form[data-tab]').forEach(f=>f.hidden=f.dataset.tab!=b.dataset.t)});
