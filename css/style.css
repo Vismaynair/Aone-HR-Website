@@ -80,7 +80,6 @@ form[hidden]{display:none}
 .nav img.lw{display:none}
 .home header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
 .home header.scrolled{background:#fff;border-bottom-color:var(--line)}
-.home header:not(.scrolled) .nav img.lg{display:none}
-.home header:not(.scrolled) .nav img.lw{display:block}
+.home header:not(.scrolled) .nav>a:first-child{background:#fff;padding:5px 12px;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.3)}
 .home header:not(.scrolled) #mb{color:#fff}
 @media(min-width:821px){.home header:not(.scrolled) nav a:not(.btn){color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}.home header:not(.scrolled) nav a.on{border-bottom:2px solid #fff}}
