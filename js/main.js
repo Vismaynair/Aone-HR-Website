@@ -4,7 +4,8 @@ const ICONS=['<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/
 const icon=i=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i%ICONS.length]}</svg></span>`;
 const SERVICES=[['Permanent Staffing','Full-time hires across operations, sales, documentation and support roles.'],['Executive & Leadership Hiring','Senior and managerial hires, handled with confidentiality.'],['Bulk & Volume Hiring','Many roles filled at once for warehouses, terminals and branches.'],['Contract Staffing','Temporary and project-based teams for peak seasons.'],['HR Consulting','Help with job descriptions, screening and hiring processes.']];
 const INDUSTRIES=['Logistics & Transportation','Freight Forwarding','Shipping & Maritime','NVOCC','Supply Chain & Distribution','Warehousing & 3PL','Customs Clearance & EXIM','Pharmaceutical & Healthcare','Manufacturing & Engineering','Industrial & Flexible Packaging','E-commerce & Retail','Courier & Express Services','Import & Export','FMCG','Corporate Services & Professional Services'];
-// To show real logos, replace a name with an <img> tag, e.g. '<img src="assets/clients/geodis.png" alt="Geodis" height="36">'
+// Client logos for the conveyor belt. To show a real logo, save it in assets/clients/ (PNG or SVG, transparent background)
+// and replace the name with its file name, e.g. 'geodis.png'. Names without a file extension show as text tiles.
 const CLIENTS=['Logisteed','Abrao','Geodis','Ontime','Alonso','Cliffline','Good rich','Mastermarine','Pentagon','Navio','Ontime International','Connect Cargo','Global Logistics Solutions','Sar Logistics','Worldwide Logistics','Skyways Group'];
 const here=location.pathname.split('/').pop()||'index.html';
 const $=s=>document.querySelector(s);
@@ -15,7 +16,8 @@ $('#ft').innerHTML=`<footer><div class="wrap"><div class="grid"><div><img src="a
 const put=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
 put('sv',SERVICES.map(([t,d],i)=>`<div class="card">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join(''));
 put('ind',INDUSTRIES.map(i=>`<div class="tile">${i}</div>`).join(''));
-const L=CLIENTS.map(c=>`<div class="logo">${c}</div>`).join('');
+const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/i,'').replace(/[-_]/g,' ');
+const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" loading="lazy">`:c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('form[data-tab]').forEach(f=>f.hidden=f.dataset.tab!=b.dataset.t)});
 // Forms are sent by FormSubmit (emails sales@aonehr.in). After sending, show our own thank-you page.
@@ -27,7 +29,7 @@ if(location.hash=='#candidate'){const b=document.querySelector('[data-t=candidat
 // Hero headline: wrap each word so it can rise in one after another
 document.querySelectorAll('.split').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ')});
 // Fade and slide content up as it scrolls into view; cards in a row follow each other
-const RV='.about-media,.about-copy,section h2,section .sub,.card,.tile,details,.belt,.pg h1,.pg p,.tabs,form,.cta .btn';
+const RV='.about-media,.about-copy,section h2,section .sub,.card,.tile,details,.strip-label,.pg h1,.pg p,.tabs,form,.cta .btn';
 const items=[...document.querySelectorAll(RV)].filter(e=>!e.closest('.hero')&&!e.parentElement.closest('.about-copy'));
 items.forEach(e=>{e.classList.add('rv');const p=e.parentElement;if(p.classList.contains('grid'))e.style.setProperty('--d',[...p.children].indexOf(e)%4*0.1+'s')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.removeProperty('--d'),1500)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(e=>io.observe(e))}else items.forEach(e=>e.classList.add('in'));
