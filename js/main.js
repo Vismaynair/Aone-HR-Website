@@ -35,8 +35,8 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 document.querySelectorAll('.rotator').forEach(r=>{const words=r.dataset.words.split('|');const h=r.closest('h1,h2');if(h)h.setAttribute('aria-label',h.textContent.replace(r.textContent,'').trim()+' '+words.join(', '));r.innerHTML=words.map((w,i)=>`<span class="${i?'':'on'}" aria-hidden="true">${w}</span>`).join('');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sp=[...r.children];let i=0;setInterval(()=>{const cur=sp[i];i=(i+1)%sp.length;sp.forEach(x=>x.classList.remove('out'));cur.classList.remove('on');cur.classList.add('out');sp[i].classList.add('on')},2500)});
 // How we recruit: a light travels along the road and each step lights up as it arrives
 (()=>{const road=document.getElementById('road');if(!road)return;
-const steps=[...road.querySelectorAll('.r-step')],fill=road.querySelector('.r-fill'),base=road.querySelector('.r-base'),car=road.querySelector('.r-car'),svg=road.querySelector('svg');
-const STOPS=[[200,40],[600,40],[1000,40],[1000,260],[600,260],[200,260]];
+const steps=[...road.querySelectorAll('.r-step')],fill=road.querySelector('.r-fill'),base=road.querySelector('.r-lane'),car=road.querySelector('.r-car'),svg=road.querySelector('svg');
+const STOPS=[[200,70],[600,70],[1000,70],[1000,310],[600,310],[200,310]];
 const L=base.getTotalLength();
 const at=[];STOPS.forEach(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=2){const pt=base.getPointAtLength(l),d=(pt.x-x)**2+(pt.y-y)**2;if(d<bd){bd=d;best=l}}at.push(best)});
 const place=l=>{const pt=base.getPointAtLength(l);car.style.left=pt.x/12+'%';car.style.top=`calc(var(--top) + ${pt.y}px)`;fill.style.strokeDashoffset=1-l/L};
