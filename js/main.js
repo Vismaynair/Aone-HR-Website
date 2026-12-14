@@ -17,7 +17,7 @@ const put=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html}
 put('sv',SERVICES.map(([t,d],i)=>`<div class="card">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join(''));
 put('ind',INDUSTRIES.map(i=>`<div class="tile">${i}</div>`).join(''));
 const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/i,'').replace(/[-_]/g,' ').replace(/\b\w/g,m=>m.toUpperCase());
-const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" loading="lazy">`:c}</div>`).join('');
+const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" decoding="async">`:c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('form[data-tab]').forEach(f=>f.hidden=f.dataset.tab!=b.dataset.t)});
 // Forms are sent by FormSubmit (emails sales@aonehr.in). After sending, show our own thank-you page.
