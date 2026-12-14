@@ -193,6 +193,6 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 
 /* ---------- Rolling word in headings ---------- */
 .rotator{display:inline-grid;overflow:hidden;vertical-align:bottom;color:var(--red);white-space:nowrap;padding-bottom:.16em;margin-bottom:-.16em}
-.rotator>span{grid-area:1/1;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s;text-decoration:underline 3px;text-underline-offset:8px;text-decoration-color:#d8232a55}
+.rotator>span{grid-area:1/1;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s;text-decoration:underline 3px;text-underline-offset:8px;text-decoration-color:var(--red)}
 .rotator>span.on{transform:none;opacity:1}
 .rotator>span.out{transform:translateY(-110%);opacity:0}
