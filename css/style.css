@@ -246,7 +246,7 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 .clients-strip .clients-title::after{display:none}
 .clients-strip .belt{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .clients-strip .track{gap:0;align-items:center;animation:marquee 40s linear infinite;will-change:transform;backface-visibility:hidden}
-@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes marquee{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 .clients-strip .belt:hover .track{animation-play-state:paused}
 .clients-strip .logo{display:flex;align-items:center;justify-content:center;height:84px;width:210px;flex:0 0 210px;padding:0 20px;box-sizing:border-box;border:0;background:none;color:var(--navy);font-weight:800;font-size:18px;white-space:nowrap}
 .clients-strip .logo img{max-height:64px;max-width:170px;width:auto;height:auto;display:block;object-fit:contain}
