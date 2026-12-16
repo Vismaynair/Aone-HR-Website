@@ -566,3 +566,4 @@ header{view-transition-name:site-header}
 .arch::after{-webkit-mask-image:conic-gradient(from 125deg at 50% -45%,transparent 0deg,#000 32deg,#000 78deg,transparent 110deg);-webkit-mask-composite:source-over;
   mask-image:conic-gradient(from 125deg at 50% -45%,transparent 0deg,#000 32deg,#000 78deg,transparent 110deg);mask-composite:add}
 .arch::after{left:-60%;right:-60%;-webkit-mask-image:conic-gradient(from 154deg at 50% -120%,transparent 0deg,#000 14deg,#000 38deg,transparent 52deg);mask-image:conic-gradient(from 154deg at 50% -120%,transparent 0deg,#000 14deg,#000 38deg,transparent 52deg)}
+.form-note{margin:8px 0 0;font-size:14px;color:#b00020}.btn:disabled{opacity:.7;cursor:wait}
