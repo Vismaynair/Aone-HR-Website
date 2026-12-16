@@ -199,7 +199,7 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 
 /* ---------- How we recruit: scroll story (light theme from the logo colours) ---------- */
 /* Left column stays pinned; the step cards scroll past on the right and the one in the middle of the screen becomes active. */
-.recruit{overflow:visible;--acc:#C81E2B;--ink2:#14224A;--ice:#FFF4DC;color:#334155;background:var(--ice);background-image:radial-gradient(rgba(20,34,74,.10) 1px,transparent 1px);background-size:24px 24px}
+.recruit{overflow:visible;--acc:#C81E2B;--ink2:#14224A;--ice:#FEF9F1;color:#334155;background:var(--ice);background-image:radial-gradient(rgba(20,34,74,.10) 1px,transparent 1px);background-size:24px 24px}
 .recruit::before{background:var(--ice)}
 .recruit h2{color:var(--ink2)}
 .recruit h2::after{background:var(--acc);width:36px;height:3px}
@@ -244,7 +244,7 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 @media(max-width:820px){
 .story{display:block}
 .st-pin{display:contents}
-.st-clock{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:14px;margin:26px -20px 0;padding:12px 20px;background:rgba(255,244,220,.95);backdrop-filter:blur(6px);border-bottom:1px solid #DCE4F0}
+.st-clock{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:14px;margin:26px -20px 0;padding:12px 20px;background:rgba(254,249,241,.95);backdrop-filter:blur(6px);border-bottom:1px solid #DCE4F0}
 .st-big{font-size:52px}
 .st-now{margin:0;font-size:16px;flex:1;min-width:0}
 .st-badge{margin:0;font-size:12px;padding:4px 10px}
