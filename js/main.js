@@ -22,8 +22,8 @@ put('belt',`<div class="track">${L}${L}</div>`);
 
 // Forms are sent by our Google Apps Script (emails sales@aonehr.in with any resume / JD attached).
 // They go in the background the moment Send is pressed, then our own thank-you page opens.
-// Until FORM_URL is set, forms keep using FormSubmit's background endpoint.
-const FORM_URL='';
+// FORM_URL is the script's Web app link (empty = fall back to FormSubmit).
+const FORM_URL='https://script.google.com/macros/s/AKfycbx4E9h1iVYWB30FQNU6mh_T6XdiiYCWFDcMM4MpObwn1lZifS38_sGuL1iJR_1E_IHd/exec';
 const THANKS=new URL('thanks.html',location.href).href;
 document.querySelectorAll('input[name="_next"]').forEach(i=>i.value=THANKS);
 const b64=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
@@ -50,7 +50,7 @@ document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>{
   finally{clearTimeout(t)}});
  addEventListener('pageshow',()=>{delete f.dataset.busy;if(btn){btn.disabled=false;btn.textContent=label}});
 });
-// FormSubmit accepts attachments up to 10 MB in total.
+// Attachments up to 10 MB each.
 document.querySelectorAll('input[type="file"]').forEach(i=>i.onchange=()=>{const f=i.files[0];i.setCustomValidity(f&&f.size>10*1024*1024?'Please attach a file smaller than 10 MB.':'')});
 
 
