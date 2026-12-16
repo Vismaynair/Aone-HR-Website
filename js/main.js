@@ -119,10 +119,12 @@ boxes.forEach(b=>b.onchange=upd);upd();
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
 d.addEventListener('keydown',e=>{if(e.key=='Escape'){d.open=false;d.querySelector('summary').focus()}})});
 
-// Page-to-page slide (set up in style.css): skipped for any move to or from the doors page,
-// so the door animations play on their own.
-(()=>{const doors=u=>{try{return new URL(u).pathname.split('/').pop()=='hire.html'}catch(_){return false}};
+// Page-to-page slide (set up in style.css). Other pages slide into the doors page, but the doors page itself
+// never slides out, and moves between the doors and the Employer / Job Seeker pages keep only the door animations.
+(()=>{const name=u=>{try{return new URL(u).pathname.split('/').pop()||'index.html'}catch(_){return ''}};
+const ROOMS=['hire-employer.html','hire-job-seeker.html'];
+const skip=(from,to)=>from=='hire.html'||(to=='hire.html'&&ROOMS.includes(from))||(from&&ROOMS.includes(to)&&from=='hire.html');
 addEventListener('pageswap',e=>{if(!e.viewTransition)return;const to=e.activation&&e.activation.entry&&e.activation.entry.url;
-if(doors(location.href)||(to&&doors(to)))e.viewTransition.skipTransition()});
+if(skip(name(location.href),to?name(to):''))e.viewTransition.skipTransition()});
 addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const a=window.navigation&&navigation.activation,from=a&&a.from&&a.from.url;
-if(doors(location.href)||(from&&doors(from)))e.viewTransition.skipTransition()})})();
+if(skip(from?name(from):'',name(location.href)))e.viewTransition.skipTransition()})})();
