@@ -29,7 +29,7 @@ document.querySelectorAll('input[type="file"]').forEach(i=>i.onchange=()=>{const
 // Hero headline: wrap each word so it can rise in one after another
 document.querySelectorAll('.split').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ')});
 // Fade and slide content up as it scrolls into view; cards in a row follow each other
-const RV='.about-media,.about-copy,section h2,section .sub,.card,.tile,details,.strip-label,.pg h1,.pg p,.mini-steps li,.form-card,.cta .btn';
+const RV='.about-media,.about-copy,section h2,section .sub,.card,.tile,details:not(.multi),.strip-label,.pg h1,.pg p,.mini-steps li,.form-card,.cta .btn';
 const items=[...document.querySelectorAll(RV)].filter(e=>!e.closest('.hero')&&!e.parentElement.closest('.about-copy'));
 items.forEach(e=>{e.classList.add('rv');const p=e.parentElement;if(p.classList.contains('grid'))e.style.setProperty('--d',[...p.children].indexOf(e)%4*0.1+'s')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.removeProperty('--d'),1500)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(e=>io.observe(e))}else items.forEach(e=>e.classList.add('in'));
@@ -88,3 +88,10 @@ document.body.classList.add('entering');setTimeout(go,1150)},350)}))})();
 if(!k||!document.body.classList.contains('room-page')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const o=document.createElement('div');o.className='arrive-fade';
 document.body.appendChild(o);o.addEventListener('animationend',()=>o.remove())})();
+
+// Multi-select dropdowns: tick several options; the chosen ones are sent as one comma-separated field.
+document.querySelectorAll('details.multi').forEach(d=>{const out=d.parentElement.querySelector('input[type=hidden]'),txt=d.querySelector('.ms-text'),boxes=[...d.querySelectorAll('input[type=checkbox]')];
+const upd=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);out.value=v.join(', ');txt.textContent=v.length?v.join(', '):'Select locations';txt.classList.toggle('empty',!v.length)};
+boxes.forEach(b=>b.onchange=upd);upd();
+document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
+d.addEventListener('keydown',e=>{if(e.key=='Escape'){d.open=false;d.querySelector('summary').focus()}})});
