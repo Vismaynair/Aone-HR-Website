@@ -9,7 +9,7 @@ const INDUSTRIES=['Logistics & Transportation','Freight Forwarding','Shipping & 
 const CLIENTS=['logisteed.png','abrao-group.png','geodis.png','ontime.png','alonso.png','cliffline.png','goodrich.png','master-group.png','pentagon-freight.png','navio.png','connect-cargo.png','global-logistics.png','sar.png','worldwide.png','skyways-group.png'];
 const here=location.pathname.split('/').pop()||'index.html';
 const $=s=>document.querySelector(s);
-$('#hd').innerHTML=`<header><div class="wrap nav"><a href="index.html"><img class="lg" src="assets/logo.png" alt="Aone HR Services"><img class="lw" src="assets/logo-white.png" alt="" aria-hidden="true"></a><button id="mb" aria-label="Menu">&#9776;</button><nav id="nv">${PAGES.map(([u,t])=>`<a href="${u}" class="${u==here?'on':''}${u=='hire.html'?' btn':''}">${t}</a>`).join('')}</nav></div></header>`;
+$('#hd').innerHTML=`<header><div class="wrap nav"><a href="index.html"><img class="lg" src="assets/logo.png" alt="Aone HR Services"><img class="lw" src="assets/logo-white.png" alt="" aria-hidden="true"></a><button id="mb" aria-label="Menu">&#9776;</button><nav id="nv">${PAGES.map(([u,t])=>`<a href="${u}" class="${u==here||u=='hire.html'&&here.startsWith('hire-')?'on':''}${u=='hire.html'?' btn':''}">${t}</a>`).join('')}</nav></div></header>`;
 if(here=='index.html'){document.body.classList.add('home');const hd=document.querySelector('header');const f=()=>hd.classList.toggle('scrolled',scrollY>30);f();addEventListener('scroll',f,{passive:true})}
 $('#mb').onclick=()=>$('#nv').classList.toggle('open');
 $('#ft').innerHTML=`<footer><div class="wrap"><div class="grid"><div><img src="assets/logo.png" alt="" height="44" style="background:#fff;padding:4px 8px;border-radius:6px"><p style="margin-top:10px">Connecting talent with opportunity.</p></div><div><h4>Pages</h4>${PAGES.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</div><div><h4>Contact</h4><a href="tel:+918433832709">+91 8433832709</a><a href="mailto:sales@aonehr.in">sales@aonehr.in</a><p>Seawoods, Navi Mumbai 400706</p><a href="https://www.linkedin.com/in/aone-hr-services" target="_blank" rel="noopener">LinkedIn</a></div></div><p class="copy">&copy; ${new Date().getFullYear()} Aone HR Services. All rights reserved.</p></div></footer>`;
@@ -19,17 +19,17 @@ put('ind',INDUSTRIES.map(i=>`<div class="tile">${i}</div>`).join(''));
 const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/i,'').replace(/[-_]/g,' ').replace(/\b\w/g,m=>m.toUpperCase());
 const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" decoding="async">`:c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('form[data-tab]').forEach(f=>f.hidden=f.dataset.tab!=b.dataset.t)});
+
 // Forms are sent by FormSubmit (emails sales@aonehr.in). After sending, show our own thank-you page.
 document.querySelectorAll('input[name="_next"]').forEach(i=>i.value=new URL('thanks.html',location.href).href);
 // FormSubmit accepts attachments up to 10 MB in total.
 document.querySelectorAll('input[type="file"]').forEach(i=>i.onchange=()=>{const f=i.files[0];i.setCustomValidity(f&&f.size>10*1024*1024?'Please attach a file smaller than 10 MB.':'')});
-if(location.hash=='#candidate'){const b=document.querySelector('[data-t=candidate]');if(b)b.click()}
+
 
 // Hero headline: wrap each word so it can rise in one after another
 document.querySelectorAll('.split').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ')});
 // Fade and slide content up as it scrolls into view; cards in a row follow each other
-const RV='.about-media,.about-copy,section h2,section .sub,.card,.tile,details,.strip-label,.pg h1,.pg p,.tabs,form,.cta .btn';
+const RV='.about-media,.about-copy,section h2,section .sub,.card,.tile,details,.strip-label,.pg h1,.pg p,.mini-steps li,.form-card,.cta .btn';
 const items=[...document.querySelectorAll(RV)].filter(e=>!e.closest('.hero')&&!e.parentElement.closest('.about-copy'));
 items.forEach(e=>{e.classList.add('rv');const p=e.parentElement;if(p.classList.contains('grid'))e.style.setProperty('--d',[...p.children].indexOf(e)%4*0.1+'s')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.removeProperty('--d'),1500)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(e=>io.observe(e))}else items.forEach(e=>e.classList.add('in'));
@@ -61,3 +61,28 @@ new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting&&!inVi
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();else if(inView)run()});
 addEventListener('pageshow',e=>{if(e.persisted&&inView)run()});
 })();
+
+// Hire page doors: hover opens a door; clicking swings it open, zooms the hall into it and walks through to that page.
+(()=>{const ds=document.getElementById('doors');if(!ds)return;
+const LIGHT={emp:'#e8eeff',seek:'#fff0f0'},fade=document.getElementById('doorFade');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
+const reset=()=>{busy=false;document.body.classList.remove('entering');ds.style.removeProperty('--z');ds.style.transformOrigin='';ds.querySelectorAll('.door').forEach(d=>d.classList.remove('open','chosen'))};
+addEventListener('pageshow',e=>{if(e.persisted)reset()});
+ds.querySelectorAll('.door').forEach(d=>d.addEventListener('click',e=>{
+if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+e.preventDefault();if(busy)return;busy=true;
+const kind=d.classList.contains('seek')?'seek':'emp';
+const go=()=>{try{sessionStorage.setItem('door',kind)}catch(_){}location.href=d.href};
+if(reduce)return go();
+const already=matchMedia('(hover:hover)').matches&&d.matches(':hover');
+d.classList.add('open','chosen');fade.style.background=LIGHT[kind];
+setTimeout(()=>{const f=d.querySelector('.frame').getBoundingClientRect(),b=ds.getBoundingClientRect();
+ds.style.transformOrigin=`${f.left+f.width/2-b.left}px ${f.top+f.height/2-b.top}px`;
+ds.style.setProperty('--z',Math.max(innerWidth/f.width,innerHeight/f.height)*1.2);
+document.body.classList.add('entering');setTimeout(go,900)},already?150:750)}))})();
+
+// Employer / job seeker pages: if we arrived through a door, fade in from the door's light.
+(()=>{let k=null;try{k=sessionStorage.getItem('door');sessionStorage.removeItem('door')}catch(_){}
+if(!k||!document.body.classList.contains('room-page')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const o=document.createElement('div');o.className='arrive-fade';o.style.background=k=='seek'?'#fff0f0':'#e8eeff';
+document.body.appendChild(o);o.addEventListener('animationend',()=>o.remove())})();
