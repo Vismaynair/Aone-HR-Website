@@ -71,15 +71,23 @@ const door=k=>ds.querySelector('.door.'+k);
 const aim=d=>{const f=d.querySelector('.opening').getBoundingClientRect(),b=ds.getBoundingClientRect();
 ds.style.transformOrigin=`${f.left+f.width/2-b.left}px ${f.top+f.height*.55-b.top}px`;
 ds.style.setProperty('--z',Math.max(innerWidth/f.width,innerHeight/f.height)*1.3)};
-const reset=()=>{busy=false;B.classList.remove('entering','reversing','still');ds.style.removeProperty('--z');ds.style.transformOrigin='';ds.querySelectorAll('.door').forEach(d=>d.classList.remove('open','chosen'))};
-// Reverse: start inside the doorway (white), zoom back out to the hall, then swing the door shut.
+const reset=()=>{busy=false;B.classList.remove('entering','reversing','still','backing');ds.style.removeProperty('--z');ds.style.transformOrigin='';ds.querySelectorAll('.door').forEach(d=>d.classList.remove('open','chosen'))};
+// Reverse (going back to the doors): start inside the doorway in the white light, the light lifts,
+// you back out of the doorway (fast at first, slowing as the hall comes into view), then the door swings shut.
 const back=k=>{const d=door(k);if(!d)return reset();
-B.classList.add('still');B.classList.remove('entering','reversing');void B.offsetWidth;d.classList.add('open','chosen');aim(d);B.classList.add('entering');
-void B.offsetWidth;B.classList.remove('still');B.classList.add('reversing');
-let started=false;const start=()=>{if(started)return;started=true;B.classList.remove('entering');
-setTimeout(()=>d.classList.remove('open'),1000);
-setTimeout(reset,2000)};
-requestAnimationFrame(()=>requestAnimationFrame(start));setTimeout(start,600)};
+B.classList.add('still');B.classList.remove('entering','reversing');ds.style.transform='';void B.offsetWidth;
+d.classList.add('open','chosen');
+const f=d.querySelector('.opening').getBoundingClientRect(),b=ds.getBoundingClientRect();
+const cx=f.left+f.width/2,cy=f.top+f.height*.5,X=innerWidth/2-cx,Y=innerHeight/2-cy,S=Math.max(innerWidth/f.width,innerHeight/f.height)*1.15;
+ds.style.transformOrigin=`${cx-b.left}px ${cy-b.top}px`;ds.style.transition='none';
+const put=e=>{ds.style.transform=`translate(${X*(1-e)}px,${Y*(1-e)}px) scale(${Math.exp(Math.log(S)*(1-e))})`};
+put(0);B.classList.add('entering','backing');void B.offsetWidth;B.classList.remove('still');B.classList.add('reversing');
+let done=false;const finish=()=>{if(done)return;done=true;B.classList.remove('backing');ds.style.transform='';ds.style.transition='';
+d.classList.remove('open');setTimeout(reset,1100)};
+setTimeout(()=>{B.classList.remove('entering');                       // the light lifts
+setTimeout(()=>{const t0=performance.now(),D=1300;                       // then back out of the doorway
+const step=now=>{if(done)return;const p=Math.min(1,(now-t0)/D);put(1-Math.pow(1-p,3));if(p>.45)B.classList.remove('backing');p<1?requestAnimationFrame(step):finish()};
+requestAnimationFrame(step);setTimeout(finish,D+800)},360)},60)};
 const comingBack=()=>{let k=null;try{const v=JSON.parse(sessionStorage.getItem('doorBack')||'null');sessionStorage.removeItem('doorBack');if(v&&Date.now()-v.t<15000)k=v.k}catch(_){}return reduce?null:k};
 const k0=comingBack();if(k0)back(k0);
 // Browser back can bring this page back from the browser's memory instead of loading it. Load it fresh instead,
