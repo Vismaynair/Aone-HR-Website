@@ -76,13 +76,16 @@ const reset=()=>{busy=false;B.classList.remove('entering','reversing','still');d
 const back=k=>{const d=door(k);if(!d)return reset();
 B.classList.add('still');B.classList.remove('entering','reversing');void B.offsetWidth;d.classList.add('open','chosen');aim(d);B.classList.add('entering');
 void B.offsetWidth;B.classList.remove('still');B.classList.add('reversing');
-// Timers rather than animation frames: some browsers hold frames back right after the back button restores a page.
-setTimeout(()=>{B.classList.remove('entering');
+let started=false;const start=()=>{if(started)return;started=true;B.classList.remove('entering');
 setTimeout(()=>d.classList.remove('open'),1000);
-setTimeout(reset,2000)},40)};
+setTimeout(reset,2000)};
+requestAnimationFrame(()=>requestAnimationFrame(start));setTimeout(start,600)};
 const comingBack=()=>{let k=null;try{const v=JSON.parse(sessionStorage.getItem('doorBack')||'null');sessionStorage.removeItem('doorBack');if(v&&Date.now()-v.t<15000)k=v.k}catch(_){}return reduce?null:k};
 const k0=comingBack();if(k0)back(k0);
-addEventListener('pageshow',e=>{if(!e.persisted)return;const k=comingBack();if(k){const d=door(k);ds.querySelectorAll('.door').forEach(x=>x!=d&&x.classList.remove('open','chosen'));back(k)}else reset()});
+// Browser back can bring this page back from the browser's memory instead of loading it. Load it fresh instead,
+// so the back button plays exactly the same reverse animation as the "Back to the doors" link.
+addEventListener('pageshow',e=>{if(!e.persisted)return;let v=null;try{v=sessionStorage.getItem('doorBack')}catch(_){}
+if(v&&!reduce){location.reload();return}reset()});
 // "Click to enter" label follows the mouse over a door
 if(matchMedia('(hover:hover)').matches)ds.querySelectorAll('.door').forEach(d=>{
 d.addEventListener('mousemove',e=>{pill.style.left=e.clientX+'px';pill.style.top=e.clientY+'px';pill.classList.toggle('seek',d.classList.contains('seek'));pill.classList.add('on')});
