@@ -22,23 +22,24 @@ put('belt',`<div class="track">${L}${L}</div>`);
 
 // Forms are sent by FormSubmit (emails sales@aonehr.in). They are sent in the background the moment Send is pressed
 // (no robot check, no FormSubmit page), then our own thank-you page opens. If the background send fails, the form
-// falls back to a normal FormSubmit post so nothing is lost.
+// shows a message asking the visitor to email us instead.
 const THANKS=new URL('thanks.html',location.href).href;
 document.querySelectorAll('input[name="_next"]').forEach(i=>i.value=THANKS);
 document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>{
  if(!f.querySelector('[name=_captcha]'))f.insertAdjacentHTML('afterbegin','<input type="hidden" name="_captcha" value="false">');
  const btn=f.querySelector('button[type=submit],button:not([type])'),label=btn&&btn.textContent;
  let note=f.querySelector('.form-note');if(!note){note=document.createElement('p');note.className='form-note';note.setAttribute('role','status');f.appendChild(note)}
- f.addEventListener('submit',async e=>{if(f.dataset.plain)return;e.preventDefault();if(f.dataset.busy)return;f.dataset.busy=1;
+ f.addEventListener('submit',async e=>{e.preventDefault();if(f.dataset.busy)return;f.dataset.busy=1;
   if(btn){btn.disabled=true;btn.textContent='Sending…'}note.textContent='';
-  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),120000);
   try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:ctl.signal});
    const j=await r.json().catch(()=>({}));
    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'HTTP '+r.status);
    location.href=THANKS}
-  catch(err){console.warn('Background send failed, using normal post:',err);f.dataset.plain=1;f.submit()}
+  catch(err){console.warn('Form send failed:',err);delete f.dataset.busy;if(btn){btn.disabled=false;btn.textContent=label}
+   note.innerHTML='Sorry, that did not go through. Please try again, or email us at <a href="mailto:sales@aonehr.in">sales@aonehr.in</a>.'}
   finally{clearTimeout(t)}});
- addEventListener('pageshow',()=>{delete f.dataset.busy;delete f.dataset.plain;if(btn){btn.disabled=false;btn.textContent=label}});
+ addEventListener('pageshow',()=>{delete f.dataset.busy;if(btn){btn.disabled=false;btn.textContent=label}});
 });
 // FormSubmit accepts attachments up to 10 MB in total.
 document.querySelectorAll('input[type="file"]').forEach(i=>i.onchange=()=>{const f=i.files[0];i.setCustomValidity(f&&f.size>10*1024*1024?'Please attach a file smaller than 10 MB.':'')});
