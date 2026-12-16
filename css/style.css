@@ -325,3 +325,7 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 .form-card h2::after{display:none}
 .form-card form{max-width:none}
 @media(max-width:820px){.two{grid-template-columns:1fr;gap:36px}.form-card{padding:22px}.hall{padding:44px 0 56px}.frame{border-width:8px}.knob{width:10px;height:10px}}
+
+/* Two fields side by side in a form (stacks on small phones) */
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
