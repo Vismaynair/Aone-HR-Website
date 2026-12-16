@@ -367,7 +367,7 @@ label.ms-opt:hover{background:var(--mist)}
 @keyframes leave{from{opacity:0}to{opacity:1}}
 
 /* Doors scene fits in one screen: door size follows the window height so the whole scene shows without scrolling */
-.hall{--hd:88px;--dw:min(230px,38vw,calc((100svh - var(--hd) - 275px) / 2.08));min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;padding-top:clamp(16px,3.5vh,48px)!important}
+.hall{--hd:89px;--dw:min(230px,38vw,calc((100svh - var(--hd) - 275px) / 2.08));min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;padding-top:clamp(16px,3.5vh,48px)!important}
 .hall h1{font-size:clamp(32px,min(6.5vw,7vh),76px);margin:6px 0 10px}
 .hall .lead{margin-bottom:clamp(26px,5.5vh,60px)}
 .door,.caps span{width:var(--dw)}
@@ -416,3 +416,48 @@ header{view-transition-name:site-header}
 .front{background:linear-gradient(90deg,#142257,#22368a 50%,#1b2b6b)}
 .door.seek .front{background:linear-gradient(90deg,#b01c22,#d8232a 50%,#c41f26)}
 .front::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.16) 1px 2px,transparent 2px 6px)}
+
+/* ===== Door style: modern flush doors (Vismay's reference, Dec 2026) =====
+   Rectangular doors in white frames, left door hinged left and right door hinged right, both resting slightly
+   ajar with warm light leaking out and onto the floor. Hover opens the door wider; click walks through. */
+.hall{background:linear-gradient(#f6f7fa,#eceef3)}
+.door::before{display:none}
+.arch{position:relative;border-radius:2px 2px 0 0;padding:10px 10px 0;background:linear-gradient(90deg,#eceef3,#fff 20%,#fff 80%,#eceef3);box-shadow:0 0 0 1px #dde1ea,0 18px 40px -26px rgba(20,30,70,.45)}
+.opening{border-radius:0;aspect-ratio:1/2.2;background:radial-gradient(ellipse 90% 70% at 50% 60%,#fff 0%,#fff8e6 45%,#ffe4ad 100%);box-shadow:inset 0 0 0 3px #e6e9f0,inset 0 4px 10px rgba(0,0,0,.18)}
+.leaf,.front{border-radius:0}
+.front{background:linear-gradient(90deg,#17266020,transparent 30%),linear-gradient(100deg,#1b2b6b 0%,#24397f 60%,#1d2d70 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.door.seek .front{background:linear-gradient(270deg,#8f141a20,transparent 30%),linear-gradient(260deg,#c41f26 0%,#dc2f35 60%,#c8222a 100%)}
+.front::before{display:none}
+.front::after{background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 12%,transparent 88%,rgba(0,0,0,.14))}
+/* Label printed on the door */
+.plate{left:0;right:0;top:24%;transform:none;padding:0;background:none!important;box-shadow:none!important;color:#fff;font-weight:700;letter-spacing:.04em;font-size:clamp(11px,calc(var(--dw) * .1),20px);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+/* Silver lever and round keyhole, on the side away from the hinges */
+.lever{top:55%;right:10%;width:20%;height:5px;border-radius:3px;background:linear-gradient(#fff,#cfd4de 55%,#8e96a6);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.lever::after{width:15px;height:15px;margin-top:-7.5px;right:-4px;background:radial-gradient(circle at 35% 35%,#fff,#d3d8e1 60%,#8e96a6)}
+.keyhole{top:61%;right:calc(10% - 1px);width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#3a3f4d 1.6px,transparent 2px),linear-gradient(#3a3f4d,#3a3f4d) 50% 70%/2px 4px no-repeat,radial-gradient(circle at 40% 35%,#fff,#cdd2dc 65%,#8e96a6)}
+.door.seek .lever{right:auto;left:10%}
+.door.seek .lever::after{right:auto;left:-4px}
+.door.seek .keyhole{right:auto;left:calc(10% - 1px)}
+/* Hinges */
+.leaf::before,.leaf::after{content:'';position:absolute;left:-2px;width:4px;height:9%;border-radius:2px;background:linear-gradient(90deg,#9aa2b2,#e8ebf1,#9aa2b2);z-index:2}
+.leaf::before{top:7%}.leaf::after{bottom:7%}
+.door.seek .leaf{transform-origin:right center}
+.door.seek .leaf::before,.door.seek .leaf::after{left:auto;right:-2px}
+/* Resting ajar, wider on hover, wide open on click (the right door swings the other way) */
+.door .leaf{transform:rotateY(14deg)}
+.door.seek .leaf{transform:rotateY(-14deg)}
+.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(40deg)}
+.door.seek:hover .leaf,.door.seek:focus-visible .leaf{transform:rotateY(-40deg)}
+.door.open .leaf{transform:rotateY(80deg)}
+.door.seek.open .leaf{transform:rotateY(-80deg)}
+/* Warm light spilling onto the floor */
+.skirt{position:static}
+.arch::after{content:'';position:absolute;left:4%;right:4%;top:100%;height:130px;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(255,214,140,.75),rgba(255,226,170,.25) 55%,transparent 75%);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);opacity:.55;transition:opacity .6s;z-index:3}
+.door:hover .arch::after,.door:focus-visible .arch::after,.door.open .arch::after{opacity:1}
+@media(hover:hover){.doors:has(.door:hover) .door:not(:hover):not(.chosen){opacity:.6;filter:saturate(.6)}}
+.hall{--dw:min(230px,38vw,calc((100svh - var(--hd) - 275px) / 2.28))}
+.skirt{height:8px;background:linear-gradient(#fff,#e9ecf2);border-top:1px solid #dfe3eb;box-shadow:none}
+.caps{background:linear-gradient(#eef0f4,#f5f6f9 70%)}
+.arch::after{height:150px;background:radial-gradient(ellipse 65% 100% at 50% 0,rgba(255,205,120,.9),rgba(255,222,160,.35) 50%,transparent 75%)}
+.arch::after{left:-10%;right:-10%;height:70px;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,206,125,.75),rgba(255,225,165,.25) 55%,transparent);filter:blur(4px)}
+.caps span{position:relative;z-index:4}
