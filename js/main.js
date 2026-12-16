@@ -63,20 +63,22 @@ items.forEach(e=>{e.classList.add('rv');const p=e.parentElement;if(p.classList.c
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.removeProperty('--d'),1500)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(e=>io.observe(e))}else items.forEach(e=>e.classList.add('in'));
 // Rolling word in headings: each word slides up and the next rolls in from below
 document.querySelectorAll('.rotator').forEach(r=>{const words=r.dataset.words.split('|');const h=r.closest('h1,h2');if(h)h.setAttribute('aria-label',h.textContent.replace(r.textContent,'').trim()+' '+words.join(', '));r.innerHTML=words.map((w,i)=>`<span class="${i?'':'on'}" aria-hidden="true">${w}</span>`).join('');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sp=[...r.children];let i=0;setInterval(()=>{const cur=sp[i];i=(i+1)%sp.length;sp.forEach(x=>x.classList.remove('out'));cur.classList.remove('on');cur.classList.add('out');sp[i].classList.add('on')},2500)});
-// How we recruit: scroll story. The dot follows the scroll down the line, steps light up as it reaches them,
-// and the pinned counter rolls to the current step number.
+// How we recruit: scroll story. The card in the middle third of the screen becomes active; the red line fills
+// down to its node and the pinned counter rolls to its number.
 (()=>{const st=document.getElementById('story');if(!st)return;
-const line=st.querySelector('.st-line'),steps=[...st.querySelectorAll('.st-step')],col=st.querySelector('.st-col'),now=st.querySelector('.st-now'),cnt=st.querySelector('.st-count');
-let cur=-1,raf=0;
-const set=i=>{if(i===cur)return;cur=i;col.style.setProperty('--i',i);cnt.textContent=String(i+1).padStart(2,'0');
+const line=st.querySelector('.st-line'),rail=st.querySelector('.st-rail'),tail=st.querySelector('.st-tail'),steps=[...st.querySelectorAll('.st-step')],col=st.querySelector('.st-col'),now=st.querySelector('.st-now'),cnt=st.querySelector('.st-count');
+let cur=-1,raf=0,ys=[];
+const nodeY=s=>{const n=s.querySelector('.st-node');return s.offsetTop+n.offsetTop+n.offsetHeight/2};
+const layout=()=>{ys=steps.map(nodeY);rail.style.top=ys[0]+'px';rail.style.height=ys[ys.length-1]-ys[0]+'px';cur=-1};
+const set=i=>{if(i===cur)return;const first=cur<0;cur=i;col.style.setProperty('--i',i);cnt.textContent=String(i+1).padStart(2,'0');tail.style.height=ys[i]-ys[0]+'px';
  steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});
- now.classList.add('swap');setTimeout(()=>{now.textContent=steps[i].dataset.t;now.classList.remove('swap')},200)};
-const upd=()=>{raf=0;const r=line.getBoundingClientRect(),cs=getComputedStyle(line),pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom);
- const anchor=innerHeight*.55,top=r.top+pt,len=r.height-pt-pb;
- const p=Math.min(1,Math.max(0,(anchor-top)/len));st.style.setProperty('--p',p.toFixed(4));
- let i=0;steps.forEach((s,k)=>{if(s.getBoundingClientRect().top<anchor+20)i=k});set(i)};
+ if(first){now.textContent=steps[i].dataset.t;return}
+ now.classList.add('swap');setTimeout(()=>{now.textContent=steps[cur].dataset.t;now.classList.remove('swap')},200)};
+const upd=()=>{raf=0;const mid=innerHeight*.5;let i=0,best=1e9;
+ steps.forEach((s,k)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<best){best=d;i=k}});set(i)};
 const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()})();
+addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{layout();req()});
+layout();upd();addEventListener('load',()=>{layout();upd()})})();
 
 // Hire page doors: hover eases a door open; clicking swings it wide, zooms the hall into it and walks through to that page.
 // Coming back from a door page ("Back to the doors" or the browser's back button) plays the same thing in reverse.
