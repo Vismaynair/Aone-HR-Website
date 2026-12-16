@@ -530,3 +530,39 @@ header{view-transition-name:site-header}
 /* Doors page: header and hall are one seamless black */
 .doors-page header{background:#0d0d10;border-bottom:0;box-shadow:none}
 .doors-page .hall{background:#0d0d10}
+
+/* ===== Door lighting: soft warm interior light (lighting only) ===== */
+/* 1. Doorway glow: ivory near the light, champagne gold beyond, warm shadow at the top and inner corners */
+.door .opening{background:
+  radial-gradient(ellipse 140% 55% at 50% 0,rgba(120,80,40,.28),transparent 60%),
+  linear-gradient(90deg,rgba(110,75,40,.18),transparent 18%,transparent 82%,rgba(110,75,40,.18)),
+  radial-gradient(ellipse 85% 70% at 50% 58%,#FFF8E7 0%,#FBEBCB 35%,#F2D29B 75%,#E2BC82 100%)}
+/* faint blurred diagonal rays */
+.door .opening::before{content:"";position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1s cubic-bezier(.3,.7,.2,1);filter:blur(7px);
+  background:linear-gradient(115deg,transparent 18%,rgba(255,250,235,.45) 28%,transparent 38%,transparent 50%,rgba(255,250,235,.3) 58%,transparent 68%)}
+.door.seek .opening::before{background:linear-gradient(65deg,transparent 18%,rgba(255,250,235,.45) 28%,transparent 38%,transparent 50%,rgba(255,250,235,.3) 58%,transparent 68%)}
+.door:hover .opening::before,.door:focus-visible .opening::before,.door.open .opening::before{opacity:1}
+/* 2. Floor spill: brightest at the threshold, feathered edges that dissolve into the floor */
+.arch::after{left:-40%;right:-40%;height:170px;clip-path:none;-webkit-mask-image:none;mask-image:none;filter:blur(10px);
+  background:radial-gradient(ellipse 42% 100% at 50% 0,rgba(255,240,205,.6) 0%,rgba(242,210,155,.28) 40%,rgba(242,210,155,.08) 70%,transparent 100%);
+  transition:opacity 1s cubic-bezier(.3,.7,.2,1)}
+/* 3. Wall bloom: wide, soft, low opacity */
+.door:hover .arch,.door:focus-visible .arch,.door.open .arch{box-shadow:0 0 0 1px #2a2a31,0 0 180px 70px rgba(255,224,170,.12),0 20px 40px -20px rgba(0,0,0,.9)}
+.arch{transition:box-shadow 1s cubic-bezier(.3,.7,.2,1)}
+/* 4. Frosted glass glows from behind when the door opens */
+.glass i{transition:filter 1s cubic-bezier(.3,.7,.2,1),box-shadow 1s}
+.door:hover .glass i,.door:focus-visible .glass i,.door.open .glass i{filter:brightness(1.06) sepia(.22) saturate(1.15);box-shadow:inset 0 0 14px rgba(255,236,200,.55)}
+.arch::after{height:200px;left:-55%;right:-55%;filter:blur(9px);
+  background:radial-gradient(ellipse 30% 100% at 50% 0,rgba(255,244,215,.85) 0%,rgba(248,222,170,.45) 35%,rgba(242,210,155,.14) 65%,transparent 92%)}
+.door::before{background:radial-gradient(ellipse 45% 45% at 50% 40%,rgba(255,224,170,.12),transparent 75%);transition:opacity 1s cubic-bezier(.3,.7,.2,1)}
+/* floor spill as a feathered perspective trapezoid: doorway-wide at the threshold, widening toward the viewer */
+.arch::after{left:4%;right:4%;height:120px;transform-origin:50% 0;transform:perspective(140px) rotateX(-50deg);filter:blur(8px);
+  background:linear-gradient(rgba(255,244,215,.85),rgba(248,222,170,.42) 35%,rgba(242,210,155,.12) 70%,transparent),transparent;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.arch::after{left:-45%;right:-45%;height:190px;transform:none;filter:blur(5px);
+  background:linear-gradient(rgba(255,244,215,.85),rgba(248,222,170,.42) 32%,rgba(242,210,155,.12) 65%,transparent 95%);
+  -webkit-mask-image:linear-gradient(to right bottom,transparent 26%,#000 34%),linear-gradient(to left bottom,transparent 26%,#000 34%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right bottom,transparent 26%,#000 34%),linear-gradient(to left bottom,transparent 26%,#000 34%);mask-composite:intersect}
+.arch::after{-webkit-mask-image:conic-gradient(from 125deg at 50% -45%,transparent 0deg,#000 32deg,#000 78deg,transparent 110deg);-webkit-mask-composite:source-over;
+  mask-image:conic-gradient(from 125deg at 50% -45%,transparent 0deg,#000 32deg,#000 78deg,transparent 110deg);mask-composite:add}
+.arch::after{left:-60%;right:-60%;-webkit-mask-image:conic-gradient(from 154deg at 50% -120%,transparent 0deg,#000 14deg,#000 38deg,transparent 52deg);mask-image:conic-gradient(from 154deg at 50% -120%,transparent 0deg,#000 14deg,#000 38deg,transparent 52deg)}
