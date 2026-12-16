@@ -63,11 +63,25 @@ addEventListener('pageshow',e=>{if(e.persisted&&inView)run()});
 })();
 
 // Hire page doors: hover eases a door open; clicking swings it wide, zooms the hall into it and walks through to that page.
+// Coming back from a door page ("Back to the doors" or the browser's back button) plays the same thing in reverse.
 (()=>{const ds=document.getElementById('doors');if(!ds)return;
-const pill=document.getElementById('enterPill');
+const pill=document.getElementById('enterPill'),B=document.body;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
-const reset=()=>{busy=false;document.body.classList.remove('entering');ds.style.removeProperty('--z');ds.style.transformOrigin='';ds.querySelectorAll('.door').forEach(d=>d.classList.remove('open','chosen'))};
-addEventListener('pageshow',e=>{if(e.persisted)reset()});
+const door=k=>ds.querySelector('.door.'+k);
+const aim=d=>{const f=d.querySelector('.opening').getBoundingClientRect(),b=ds.getBoundingClientRect();
+ds.style.transformOrigin=`${f.left+f.width/2-b.left}px ${f.top+f.height*.55-b.top}px`;
+ds.style.setProperty('--z',Math.max(innerWidth/f.width,innerHeight/f.height)*1.3)};
+const reset=()=>{busy=false;B.classList.remove('entering','reversing','still');ds.style.removeProperty('--z');ds.style.transformOrigin='';ds.querySelectorAll('.door').forEach(d=>d.classList.remove('open','chosen'))};
+// Reverse: start inside the doorway (white), zoom back out to the hall, then swing the door shut.
+const back=k=>{const d=door(k);if(!d)return reset();
+B.classList.add('still');B.classList.remove('entering','reversing');void B.offsetWidth;d.classList.add('open','chosen');aim(d);B.classList.add('entering');
+void B.offsetWidth;B.classList.remove('still');B.classList.add('reversing');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{B.classList.remove('entering');
+setTimeout(()=>d.classList.remove('open'),1000);
+setTimeout(()=>{reset()},1900)}))};
+const comingBack=()=>{let k=null;try{const v=JSON.parse(sessionStorage.getItem('doorBack')||'null');sessionStorage.removeItem('doorBack');if(v&&Date.now()-v.t<15000)k=v.k}catch(_){}return reduce?null:k};
+const k0=comingBack();if(k0)back(k0);
+addEventListener('pageshow',e=>{if(!e.persisted)return;const k=comingBack();if(k){const d=door(k);ds.querySelectorAll('.door').forEach(x=>x!=d&&x.classList.remove('open','chosen'));back(k)}else reset()});
 // "Click to enter" label follows the mouse over a door
 if(matchMedia('(hover:hover)').matches)ds.querySelectorAll('.door').forEach(d=>{
 d.addEventListener('mousemove',e=>{pill.style.left=e.clientX+'px';pill.style.top=e.clientY+'px';pill.classList.toggle('seek',d.classList.contains('seek'));pill.classList.add('on')});
@@ -78,16 +92,25 @@ e.preventDefault();if(busy)return;busy=true;
 const go=()=>{try{sessionStorage.setItem('door','1')}catch(_){}location.href=d.href};
 if(reduce)return go();
 d.classList.add('open','chosen');
-setTimeout(()=>{const f=d.querySelector('.opening').getBoundingClientRect(),b=ds.getBoundingClientRect();
-ds.style.transformOrigin=`${f.left+f.width/2-b.left}px ${f.top+f.height*.55-b.top}px`;
-ds.style.setProperty('--z',Math.max(innerWidth/f.width,innerHeight/f.height)*1.3);
-document.body.classList.add('entering');setTimeout(go,1150)},350)}))})();
+setTimeout(()=>{aim(d);B.classList.add('entering');setTimeout(go,1150)},350)}))})();
 
 // Employer / job seeker pages: if we arrived through a door, fade in from the door's light.
-(()=>{let k=null;try{k=sessionStorage.getItem('door');sessionStorage.removeItem('door')}catch(_){}
-if(!k||!document.body.classList.contains('room-page')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const o=document.createElement('div');o.className='arrive-fade';
-document.body.appendChild(o);o.addEventListener('animationend',()=>o.remove())})();
+(()=>{if(!document.body.classList.contains('room-page'))return;
+let k=null;try{k=sessionStorage.getItem('door');sessionStorage.removeItem('door')}catch(_){}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(k&&!reduce){const o=document.createElement('div');o.className='arrive-fade';document.body.appendChild(o);o.addEventListener('animationend',()=>o.remove())}
+// Leaving: going back to the doors (link or browser back) tells the doors page to play the entry in reverse.
+// Any other link (logo, menu, other door) or sending the form leaves normally with no animation.
+const kind=document.body.classList.contains('seek-page')?'seek':'emp';let other=false;
+const mark=()=>{try{sessionStorage.setItem('doorBack',JSON.stringify({k:kind,t:Date.now()}))}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented)return;
+if(a.classList.contains('back')&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.button)){e.preventDefault();mark();other=true;
+if(reduce){location.href=a.href;return}
+const o=document.createElement('div');o.className='leave-fade';document.body.appendChild(o);setTimeout(()=>location.href=a.href,450);return}
+other=true},true);
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',()=>other=true));
+addEventListener('pagehide',()=>{if(!other)mark()});
+addEventListener('pageshow',e=>{if(e.persisted){other=false;document.querySelectorAll('.leave-fade').forEach(o=>o.remove())}})})();
 
 // Multi-select dropdowns: tick several options; the chosen ones are sent as one comma-separated field.
 document.querySelectorAll('details.multi').forEach(d=>{const out=d.parentElement.querySelector('input[type=hidden]'),txt=d.querySelector('.ms-text'),boxes=[...d.querySelectorAll('input[type=checkbox]')];
