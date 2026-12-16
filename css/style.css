@@ -530,18 +530,3 @@ header{view-transition-name:site-header}
 /* Doors page: header and hall are one seamless black */
 .doors-page header{background:#0d0d10;border-bottom:0;box-shadow:none}
 .doors-page .hall{background:#0d0d10}
-
-/* Light like Vismay's mockup: warm room behind the door with slanted rays, halo round the frame,
-   wide beam spilling onto the floor, and a faint warm glow through the frosted glass */
-.door.emp .opening{background:
-  linear-gradient(235deg,rgba(255,250,232,.75) 0%,rgba(255,244,214,.35) 22%,transparent 45%),
-  repeating-linear-gradient(118deg,rgba(255,248,225,0) 0,rgba(255,246,220,.3) 18px,rgba(255,248,225,0) 40px,rgba(255,248,225,0) 64px),
-  radial-gradient(ellipse 110% 75% at 80% 10%,#fff7e2 0%,#f8e1b0 35%,#e8bf7c 65%,#b98a4e 100%)}
-.door.seek .opening{background:
-  linear-gradient(125deg,rgba(255,250,232,.75) 0%,rgba(255,244,214,.35) 22%,transparent 45%),
-  repeating-linear-gradient(62deg,rgba(255,248,225,0) 0,rgba(255,246,220,.3) 18px,rgba(255,248,225,0) 40px,rgba(255,248,225,0) 64px),
-  radial-gradient(ellipse 110% 75% at 20% 10%,#fff7e2 0%,#f8e1b0 35%,#e8bf7c 65%,#b98a4e 100%)}
-.glass i{background:linear-gradient(160deg,rgba(250,236,212,.92) 0%,rgba(226,206,180,.82) 45%,rgba(196,178,160,.8) 100%);transition:background .6s}
-.door:hover .glass i,.door.open .glass i{background:linear-gradient(160deg,rgba(255,246,226,.95) 0%,rgba(246,226,190,.88) 45%,rgba(226,200,160,.85) 100%)}
-.door:hover .arch,.door:focus-visible .arch,.door.open .arch{box-shadow:0 0 0 1px #2a2a31,0 0 120px 30px rgba(255,196,110,.26),0 -40px 120px 10px rgba(255,196,110,.18)}
-.arch::after{left:-45%;right:-45%;height:190px;clip-path:polygon(31% 0,69% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,222,150,.8),rgba(255,206,120,.35) 40%,rgba(255,196,110,.08) 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
