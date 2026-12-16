@@ -8,51 +8,33 @@ if(location.hash=='#candidate')location.replace('hire-job-seeker.html');else if(
 </head>
 <body>
 <div id="hd"></div>
-<div class="pg"><div class="wrap">
-  <h1>Hire &amp; Get Hired</h1>
-  <p>Two doors, two ways in. Pick yours, peek inside, and step through.</p>
-</div></div>
-
 <section class="hall">
-  <div class="wrap">
-    <div class="doors" id="doors">
-      <!-- Each door is a link: hovering opens it, clicking walks through it to the page -->
-      <a class="door emp" href="hire-employer.html" aria-label="Employer: hire talent with Aone HR">
-        <span class="sign">Employer</span>
-        <span class="frame">
-          <span class="room">
-            <span class="room-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M7 10h2M11 10h2M15 10h2"/></svg></span>
-            <span class="room-t">Hire talent</span>
-            <span class="room-s">Step in &rarr;</span>
-          </span>
-          <span class="leaf">
-            <span class="face front"><span class="panel"></span><span class="panel"></span><span class="plate">Employer</span><span class="knob"></span></span>
-            <span class="face rear"></span>
-          </span>
-        </span>
-        <span class="glow"></span>
-        <span class="cap">I want to hire</span>
-      </a>
-
-      <a class="door seek" href="hire-job-seeker.html" aria-label="Job seeker: send your resume to Aone HR">
-        <span class="sign">Job Seeker</span>
-        <span class="frame">
-          <span class="room">
-            <span class="room-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg></span>
-            <span class="room-t">Find a job</span>
-            <span class="room-s">Step in &rarr;</span>
-          </span>
-          <span class="leaf">
-            <span class="face front"><span class="panel"></span><span class="panel"></span><span class="plate">Job Seeker</span><span class="knob"></span></span>
-            <span class="face rear"></span>
-          </span>
-        </span>
-        <span class="glow"></span>
-        <span class="cap">I want a job</span>
-      </a>
-    </div>
+  <div class="wrap hall-head">
+    <p class="eyebrow">Hire &amp; Get Hired</p>
+    <h1>Pick your door</h1>
+    <p class="lead">Hiring for your company, or looking for your next job? Step through the door that fits you.</p>
   </div>
+  <!-- Each door is a link: hovering opens it a little, clicking swings it open and walks through to the page -->
+  <div class="doors" id="doors">
+      <a class="door emp" href="hire-employer.html" aria-label="Employer: hire talent with Aone HR">
+        <span class="arch"><span class="opening">
+          <span class="leaf"><span class="front">
+            <span class="plate">Employer</span><span class="lever"></span><span class="keyhole"></span>
+          </span></span>
+        </span></span>
+      </a>
+      <a class="door seek" href="hire-job-seeker.html" aria-label="Job seeker: send your resume to Aone HR">
+        <span class="arch"><span class="opening">
+          <span class="leaf"><span class="front">
+            <span class="plate">Job Seeker</span><span class="lever"></span><span class="keyhole"></span>
+          </span></span>
+        </span></span>
+      </a>
+  </div>
+  <div class="skirt"></div>
+  <div class="caps"><span>I want to hire</span><span>I want a job</span></div>
 </section>
+<div class="enter-pill" id="enterPill" aria-hidden="true">Click to enter</div>
 <div class="door-fade" id="doorFade"></div>
 <div id="ft"></div>
 <script src="js/main.js"></script>

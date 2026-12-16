@@ -62,27 +62,29 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();els
 addEventListener('pageshow',e=>{if(e.persisted&&inView)run()});
 })();
 
-// Hire page doors: hover opens a door; clicking swings it open, zooms the hall into it and walks through to that page.
+// Hire page doors: hover eases a door open; clicking swings it wide, zooms the hall into it and walks through to that page.
 (()=>{const ds=document.getElementById('doors');if(!ds)return;
-const LIGHT={emp:'#e8eeff',seek:'#fff0f0'},fade=document.getElementById('doorFade');
+const pill=document.getElementById('enterPill');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
 const reset=()=>{busy=false;document.body.classList.remove('entering');ds.style.removeProperty('--z');ds.style.transformOrigin='';ds.querySelectorAll('.door').forEach(d=>d.classList.remove('open','chosen'))};
 addEventListener('pageshow',e=>{if(e.persisted)reset()});
+// "Click to enter" label follows the mouse over a door
+if(matchMedia('(hover:hover)').matches)ds.querySelectorAll('.door').forEach(d=>{
+d.addEventListener('mousemove',e=>{pill.style.left=e.clientX+'px';pill.style.top=e.clientY+'px';pill.classList.toggle('seek',d.classList.contains('seek'));pill.classList.add('on')});
+d.addEventListener('mouseleave',()=>pill.classList.remove('on'))});
 ds.querySelectorAll('.door').forEach(d=>d.addEventListener('click',e=>{
 if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
 e.preventDefault();if(busy)return;busy=true;
-const kind=d.classList.contains('seek')?'seek':'emp';
-const go=()=>{try{sessionStorage.setItem('door',kind)}catch(_){}location.href=d.href};
+const go=()=>{try{sessionStorage.setItem('door','1')}catch(_){}location.href=d.href};
 if(reduce)return go();
-const already=matchMedia('(hover:hover)').matches&&d.matches(':hover');
-d.classList.add('open','chosen');fade.style.background=LIGHT[kind];
-setTimeout(()=>{const f=d.querySelector('.frame').getBoundingClientRect(),b=ds.getBoundingClientRect();
-ds.style.transformOrigin=`${f.left+f.width/2-b.left}px ${f.top+f.height/2-b.top}px`;
-ds.style.setProperty('--z',Math.max(innerWidth/f.width,innerHeight/f.height)*1.2);
-document.body.classList.add('entering');setTimeout(go,900)},already?150:750)}))})();
+d.classList.add('open','chosen');
+setTimeout(()=>{const f=d.querySelector('.opening').getBoundingClientRect(),b=ds.getBoundingClientRect();
+ds.style.transformOrigin=`${f.left+f.width/2-b.left}px ${f.top+f.height*.55-b.top}px`;
+ds.style.setProperty('--z',Math.max(innerWidth/f.width,innerHeight/f.height)*1.3);
+document.body.classList.add('entering');setTimeout(go,1150)},350)}))})();
 
 // Employer / job seeker pages: if we arrived through a door, fade in from the door's light.
 (()=>{let k=null;try{k=sessionStorage.getItem('door');sessionStorage.removeItem('door')}catch(_){}
 if(!k||!document.body.classList.contains('room-page')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const o=document.createElement('div');o.className='arrive-fade';o.style.background=k=='seek'?'#fff0f0':'#e8eeff';
+const o=document.createElement('div');o.className='arrive-fade';
 document.body.appendChild(o);o.addEventListener('animationend',()=>o.remove())})();
