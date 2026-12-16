@@ -360,3 +360,17 @@ label.ms-opt:hover{background:var(--mist)}
 
 /* While backing out of the doorway, the heading, floor and other door stay hidden until the hall is nearly in view */
 .backing .hall-head,.backing .skirt,.backing .caps,.backing .door:not(.chosen){opacity:0}
+
+/* Page-to-page slide: the new page wipes in from the right while the old one drifts left (Chrome, Edge, Safari).
+   The header stays put. Moves to or from the doors page are left out in js/main.js. */
+@view-transition{navigation:auto}
+header{view-transition-name:site-header}
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:.8s cubic-bezier(.72,.01,0,1) both page-out}
+::view-transition-new(root){animation:.8s cubic-bezier(.72,.01,0,1) both page-in;z-index:1}
+}
+::view-transition-group(site-header){animation:none;z-index:2}
+::view-transition-old(site-header){display:none}
+::view-transition-new(site-header){animation:none}
+@keyframes page-out{from{clip-path:inset(0 0 0 0);transform:translateX(0)}to{clip-path:inset(0 50% 0 0);transform:translateX(-20%)}}
+@keyframes page-in{from{clip-path:inset(0 0 0 80%);transform:translateX(20%)}to{clip-path:inset(0 0 0 0);transform:translateX(0)}}

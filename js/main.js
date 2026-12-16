@@ -130,3 +130,11 @@ const upd=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);out.value=v.jo
 boxes.forEach(b=>b.onchange=upd);upd();
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
 d.addEventListener('keydown',e=>{if(e.key=='Escape'){d.open=false;d.querySelector('summary').focus()}})});
+
+// Page-to-page slide (set up in style.css): skipped for any move to or from the doors page,
+// so the door animations play on their own.
+(()=>{const doors=u=>{try{return new URL(u).pathname.split('/').pop()=='hire.html'}catch(_){return false}};
+addEventListener('pageswap',e=>{if(!e.viewTransition)return;const to=e.activation&&e.activation.entry&&e.activation.entry.url;
+if(doors(location.href)||(to&&doors(to)))e.viewTransition.skipTransition()});
+addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const a=window.navigation&&navigation.activation,from=a&&a.from&&a.from.url;
+if(doors(location.href)||(from&&doors(from)))e.viewTransition.skipTransition()})})();
