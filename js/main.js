@@ -20,22 +20,31 @@ const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/
 const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" decoding="async">`:c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 
-// Forms are sent by FormSubmit (emails sales@aonehr.in). They are sent in the background the moment Send is pressed
-// (no robot check, no FormSubmit page), then our own thank-you page opens. If the background send fails, the form
-// shows a message asking the visitor to email us instead.
+// Forms are sent by our Google Apps Script (emails sales@aonehr.in with any resume / JD attached, and keeps a copy
+// in Google Drive). They go in the background the moment Send is pressed, then our own thank-you page opens.
+// Until FORM_URL is set, forms keep using FormSubmit's background endpoint.
+const FORM_URL='';
 const THANKS=new URL('thanks.html',location.href).href;
 document.querySelectorAll('input[name="_next"]').forEach(i=>i.value=THANKS);
+const b64=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
 document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>{
  if(!f.querySelector('[name=_captcha]'))f.insertAdjacentHTML('afterbegin','<input type="hidden" name="_captcha" value="false">');
  const btn=f.querySelector('button[type=submit],button:not([type])'),label=btn&&btn.textContent;
  let note=f.querySelector('.form-note');if(!note){note=document.createElement('p');note.className='form-note';note.setAttribute('role','status');f.appendChild(note)}
+ const send=async signal=>{
+  if(!FORM_URL){const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal});
+   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||'HTTP '+r.status);return}
+  const fields={},files=[];let subject='New website form',honey='';
+  for(const [k,v] of new FormData(f)){
+   if(v instanceof File){if(v.size)files.push({field:k,name:v.name,type:v.type,data:await b64(v)});continue}
+   if(k=='_subject')subject=v;else if(k=='_honey')honey=v;else if(k[0]!='_'&&String(v).trim())fields[k]=v}
+  // text/plain keeps this a "simple" request, so the browser sends it straight away with no extra check first
+  const r=await fetch(FORM_URL,{method:'POST',body:JSON.stringify({subject,fields,files,_honey:honey}),headers:{'Content-Type':'text/plain;charset=utf-8'},signal});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||'HTTP '+r.status)};
  f.addEventListener('submit',async e=>{e.preventDefault();if(f.dataset.busy)return;f.dataset.busy=1;
   if(btn){btn.disabled=true;btn.textContent='Sending…'}note.textContent='';
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),120000);
-  try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:ctl.signal});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok||String(j.success)==='false')throw new Error(j.message||'HTTP '+r.status);
-   location.href=THANKS}
+  try{await send(ctl.signal);location.href=THANKS}
   catch(err){console.warn('Form send failed:',err);delete f.dataset.busy;if(btn){btn.disabled=false;btn.textContent=label}
    note.innerHTML='Sorry, that did not go through. Please try again, or email us at <a href="mailto:sales@aonehr.in">sales@aonehr.in</a>.'}
   finally{clearTimeout(t)}});
