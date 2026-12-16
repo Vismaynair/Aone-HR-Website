@@ -391,3 +391,10 @@ header{view-transition-name:site-header}
 ::view-transition-new(site-header){animation:none}
 @keyframes page-out{from{clip-path:inset(0 0 0 0);transform:translateX(0)}to{clip-path:inset(0 50% 0 0);transform:translateX(-20%)}}
 @keyframes page-in{from{clip-path:inset(0 0 0 80%);transform:translateX(20%)}to{clip-path:inset(0 0 0 0);transform:translateX(0)}}
+/* Location boxes keep their size: picked locations scroll sideways inside the box instead of widening it */
+.row>*,.field,.multi{min-width:0}
+.multi summary{display:flex;align-items:center;overflow:hidden;text-overflow:clip}
+.ms-text{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#c5cce3 transparent;padding-bottom:2px}
+.ms-text::-webkit-scrollbar{height:4px}.ms-text::-webkit-scrollbar-thumb{background:#c5cce3;border-radius:2px}
+.multi summary{padding-top:11px;padding-bottom:9px}
+.ms-text{padding-bottom:0}

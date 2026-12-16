@@ -114,8 +114,10 @@ addEventListener('pageshow',e=>{if(e.persisted){other=false;document.querySelect
 
 // Multi-select dropdowns: tick several options; the chosen ones are sent as one comma-separated field.
 document.querySelectorAll('details.multi').forEach(d=>{const out=d.parentElement.querySelector('input[type=hidden]'),txt=d.querySelector('.ms-text'),boxes=[...d.querySelectorAll('input[type=checkbox]')];
-const upd=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);out.value=v.join(', ');txt.textContent=v.length?v.join(', '):'Select locations';txt.classList.toggle('empty',!v.length)};
+const upd=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);out.value=v.join(', ');txt.textContent=v.length?v.join(', '):'Select locations';txt.classList.toggle('empty',!v.length);txt.scrollLeft=txt.scrollWidth};
 boxes.forEach(b=>b.onchange=upd);upd();
+// the mouse wheel scrolls the picked locations sideways inside the box
+txt.addEventListener('wheel',e=>{if(txt.scrollWidth>txt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){txt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
 d.addEventListener('keydown',e=>{if(e.key=='Escape'){d.open=false;d.querySelector('summary').focus()}})});
 
