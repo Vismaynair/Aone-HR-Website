@@ -461,3 +461,44 @@ header{view-transition-name:site-header}
 .arch::after{height:150px;background:radial-gradient(ellipse 65% 100% at 50% 0,rgba(255,205,120,.9),rgba(255,222,160,.35) 50%,transparent 75%)}
 .arch::after{left:-10%;right:-10%;height:70px;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,206,125,.75),rgba(255,225,165,.25) 55%,transparent);filter:blur(4px)}
 .caps span{position:relative;z-index:4}
+
+/* ===== Door style: glazed doors in a dark hall (Vismay's mockup, Dec 2026) =====
+   Navy and red doors with a grid of frosted glass panes, a white label band, a solid kick panel at the bottom
+   and a long bar handle, in dark frames under wall lights. Closed at rest; hover swings the door open. */
+.hall{background:radial-gradient(ellipse 60% 45% at 50% 0,#1c1c21,transparent 70%),#0d0d10}
+.hall h1{color:#fff}.hall .lead{color:#b9bdc9}.hall .eyebrow{color:#ff4a50}
+.door::before{display:block;top:-70px;width:200%;height:90%;background:radial-gradient(ellipse 38% 30% at 50% 12%,rgba(255,255,255,.16),transparent 72%)}
+.arch{background:#17171b;padding:9px 9px 0;border-radius:0;box-shadow:0 0 0 1px #24242a,inset 0 0 12px rgba(0,0,0,.8),0 20px 40px -20px rgba(0,0,0,.9)}
+.arch::after{opacity:0}
+.door:hover .arch::after,.door:focus-visible .arch::after,.door.open .arch::after{opacity:.8}
+.opening{aspect-ratio:1/2;background:radial-gradient(ellipse 90% 70% at 50% 55%,#fff 0%,#fff6e2 50%,#f3d9a2 100%);box-shadow:inset 0 0 0 2px #0a0a0c}
+.leaf::before,.leaf::after{display:none}
+.front{background:linear-gradient(100deg,#1b2b6b,#22378a 60%,#1b2b6b);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 0 5px rgba(0,0,0,.18)}
+.door.seek .front{background:linear-gradient(100deg,#c41f26,#e0333a 60%,#cc2128)}
+.front::after{background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 10%,transparent 90%,rgba(0,0,0,.18))}
+.door .leaf,.door.seek .leaf{transform:none}
+/* Frosted glass panes divided by glazing bars in the door's colour */
+.glass{position:absolute;left:9%;right:9%;top:5%;bottom:27%;display:grid;grid-template-columns:1fr 2fr 1fr;grid-template-rows:1.1fr 1fr 1.3fr .9fr;gap:max(3px,calc(var(--dw) * .025));z-index:1;padding:0;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.glass i{display:block;background:linear-gradient(125deg,rgba(255,255,255,.95) 0%,rgba(236,233,226,.9) 30%,rgba(255,255,255,.75) 45%,rgba(224,222,216,.9) 70%,rgba(246,244,238,.95) 100%);box-shadow:inset 0 0 6px rgba(0,0,0,.15)}
+/* White label band across the glass */
+.plate{left:9%;right:9%;top:28%;padding:.45em 0;background:rgba(255,255,255,.88)!important;color:#1b2b6b;text-shadow:none;letter-spacing:.06em;font-size:clamp(10px,calc(var(--dw) * .075),16px);box-shadow:0 1px 3px rgba(0,0,0,.2)!important}
+.door.seek .plate{color:#c41f26}
+/* Solid kick panel at the bottom */
+.kick{position:absolute;left:9%;right:9%;bottom:4%;height:19%;z-index:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.22),inset 0 0 0 4px rgba(255,255,255,.06)}
+/* Long vertical bar handle on a backplate */
+.lever{top:44%;right:7%;width:max(9px,calc(var(--dw) * .07));height:28%;border-radius:1px;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.12));box-shadow:none}
+.lever::after{right:50%;top:12%;bottom:12%;width:4px;height:auto;margin:0 -2px 0 0;border-radius:2px;background:linear-gradient(90deg,#8d95a5,#f2f4f8 45%,#aab1bf)}
+.door.seek .lever{right:auto;left:7%}
+.door.seek .lever::after{left:auto;right:50%}
+.keyhole{display:none}
+/* Floor: dark, with a navy-to-red line */
+.skirt{background:#1d1d22;border-top:1px solid #2a2a31;height:10px}
+.caps{background:linear-gradient(#141418,#0d0d10);position:relative}
+.caps::after{content:'';position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,#1b2b6b,rgba(27,43,107,.2) 35%,rgba(216,35,42,.2) 65%,#d8232a)}
+.caps span{color:#fff}
+@media(hover:hover){.doors:has(.door:hover) .door:not(:hover):not(.chosen){opacity:.5;filter:saturate(.7)}}
+.enter-pill{box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.door::before{top:-60px;left:50%;width:170%;height:75%;transform:translateX(-50%);background:radial-gradient(ellipse 45% 60% at 50% 0,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,transparent 75%)}
+.arch::after{height:60px;background:linear-gradient(rgba(255,214,150,.55),rgba(255,214,150,.15) 60%,transparent);filter:blur(6px)}
+.door::before{top:-110px;height:95%;background:radial-gradient(ellipse 40% 45% at 50% 30%,rgba(255,255,255,.12),rgba(255,255,255,.035) 55%,transparent 78%)}
+.arch::after{clip-path:none;filter:none;left:-25%;right:-25%;height:70px;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,214,150,.5),rgba(255,214,150,.12) 55%,transparent 80%)}
