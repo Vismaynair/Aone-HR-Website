@@ -20,8 +20,8 @@ const isImg=c=>/\.(png|svg|webp|jpe?g)$/i.test(c),cname=c=>c.replace(/\.[a-z]+$/
 const L=CLIENTS.map(c=>`<div class="logo${isImg(c)?' img':''}">${isImg(c)?`<img src="assets/clients/${c}" alt="${cname(c)}" decoding="async">`:c}</div>`).join('');
 put('belt',`<div class="track">${L}${L}</div>`);
 
-// Forms are sent by our Google Apps Script (emails sales@aonehr.in with any resume / JD attached, and keeps a copy
-// in Google Drive). They go in the background the moment Send is pressed, then our own thank-you page opens.
+// Forms are sent by our Google Apps Script (emails sales@aonehr.in with any resume / JD attached).
+// They go in the background the moment Send is pressed, then our own thank-you page opens.
 // Until FORM_URL is set, forms keep using FormSubmit's background endpoint.
 const FORM_URL='';
 const THANKS=new URL('thanks.html',location.href).href;
