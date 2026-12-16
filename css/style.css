@@ -526,3 +526,34 @@ header{view-transition-name:site-header}
 .arch::after{background:linear-gradient(rgba(255,206,110,.7),rgba(255,190,90,.25) 45%,transparent 90%)}
 .door-fade,.arrive-fade,.leave-fade{background:#fff4dc}
 .opening{background:repeating-linear-gradient(118deg,rgba(255,252,235,0) 0,rgba(255,250,225,.38) 22px,rgba(255,252,235,0) 44px,rgba(255,252,235,0) 70px),radial-gradient(ellipse 85% 65% at 50% 35%,#fffdf5 0%,#ffefc2 30%,#ffd36e 62%,#f0a83a 100%)}
+
+/* Seamless dark hall: no frame boxes round the doors, no separate floor band */
+.arch{background:transparent;padding:0;box-shadow:none}
+.door:hover .arch,.door.open .arch{box-shadow:0 0 80px 14px rgba(255,190,80,.22)}
+.opening{box-shadow:0 22px 40px -18px rgba(0,0,0,.95)}
+.skirt{background:transparent;border-top:0;height:0}
+.caps{background:transparent}
+.hall{background:radial-gradient(ellipse 60% 45% at 50% 0,#1c1c21,transparent 70%),#0d0d10}
+
+/* Sunlight comes in at an angle: from the top right of the Employer door, from the top left of the Job Seeker door */
+.door.emp .opening{background:repeating-linear-gradient(225deg,rgba(255,252,235,0) 0,rgba(255,250,225,.4) 20px,rgba(255,252,235,0) 40px,rgba(255,252,235,0) 66px),radial-gradient(ellipse 120% 80% at 100% 0,#fffdf5 0%,#ffefc2 25%,#ffd36e 55%,#e8962e 100%)}
+.door.seek .opening{background:repeating-linear-gradient(135deg,rgba(255,252,235,0) 0,rgba(255,250,225,.4) 20px,rgba(255,252,235,0) 40px,rgba(255,252,235,0) 66px),radial-gradient(ellipse 120% 80% at 0 0,#fffdf5 0%,#ffefc2 25%,#ffd36e 55%,#e8962e 100%)}
+/* Slanted sunbeam falling on the door from that corner */
+.door::before{content:"";position:absolute;top:-130px;width:150%;height:115%;left:auto;right:auto;transform:none;pointer-events:none;z-index:0;filter:blur(10px);opacity:.35;transition:opacity .6s;
+  background:linear-gradient(var(--sa),rgba(255,226,150,.55),rgba(255,206,110,.18) 45%,transparent 75%)}
+.door.emp::before{--sa:215deg;left:10%;clip-path:polygon(70% 0,100% 0,62% 100%,8% 100%)}
+.door.seek::before{--sa:145deg;right:10%;clip-path:polygon(0 0,30% 0,92% 100%,38% 100%)}
+.door:hover::before,.door.open::before{opacity:1}
+.door::before{top:-60px;height:105%;filter:blur(6px);-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.door.emp::before{left:25%;clip-path:polygon(78% 0,100% 0,55% 100%,5% 100%)}
+.door.seek::before{right:25%;clip-path:polygon(0 0,22% 0,95% 100%,45% 100%)}
+.door::before{z-index:6;mix-blend-mode:screen;opacity:.45}
+.door:hover::before,.door.open::before{opacity:.9}
+/* Sunlight landing on the door face from its top corner */
+.front::before{display:block;content:"";position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;transition:opacity .6s;opacity:.55}
+.door.emp .front::before{background:linear-gradient(215deg,rgba(255,224,150,.55),rgba(255,206,120,.18) 35%,transparent 60%)}
+.door.seek .front::before{background:linear-gradient(145deg,rgba(255,224,150,.55),rgba(255,206,120,.18) 35%,transparent 60%)}
+.door:hover .front::before,.door.open .front::before{opacity:1}
+.front::before{border-radius:0}
+.door.emp .front::before{background:linear-gradient(215deg,rgba(255,226,150,.7),rgba(255,206,120,.22) 38%,transparent 65%)}
+.door.seek .front::before{background:linear-gradient(145deg,rgba(255,226,150,.7),rgba(255,206,120,.22) 38%,transparent 65%)}
