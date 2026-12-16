@@ -301,7 +301,7 @@ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s,tran
 /* Hover: the door eases open a little and the other door dims */
 .door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(34deg)}
 .door.open .leaf{transform:rotateY(80deg)}
-@media(hover:hover){.doors:hover .door:not(:hover):not(.chosen){opacity:.45;filter:saturate(.4)}.door:hover{transform:translateY(-4px)}.door{cursor:none}}
+@media(hover:hover){.doors:has(.door:hover) .door:not(:hover):not(.chosen){opacity:.45;filter:saturate(.4)}.door:hover{transform:translateY(-4px)}.door{cursor:none}}
 .enter-pill{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--navy);color:#fff;font:600 13px Manrope,sans-serif;padding:8px 16px;border-radius:999px;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .2s,transform .25s;box-shadow:0 8px 20px rgba(27,43,107,.3)}
 .enter-pill.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .enter-pill.seek{background:var(--red)}
@@ -409,3 +409,6 @@ header{view-transition-name:site-header}
 .lever::after{width:18px;height:18px;margin-top:-9px;right:-7px;background:radial-gradient(circle at 35% 35%,#fff1bf,#d1a531 60%,#86650f)}
 .keyhole{right:calc(12% - 4px);top:64%}
 @media(max-width:820px){.lever{height:5px}.lever::after{width:13px;height:13px;margin-top:-6.5px;right:-5px}}
+/* Door colours match the logo exactly: navy #1b2b6b and red #d8232a */
+.front{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.16) 1px 2px,transparent 2px 6px),linear-gradient(90deg,#142257,#22368a 50%,#1b2b6b)}
+.door.seek .front{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.14) 1px 2px,transparent 2px 6px),linear-gradient(90deg,#b01c22,#d8232a 50%,#c41f26)}
