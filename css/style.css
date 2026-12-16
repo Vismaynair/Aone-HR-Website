@@ -348,3 +348,12 @@ label.ms-opt:hover{background:var(--mist)}
 .still .doors,.still .door,.still .leaf,.still .door-fade,.still .hall-head,.still .skirt,.still .caps{transition:none!important}
 .leave-fade{position:fixed;inset:0;z-index:50;background:#fff;pointer-events:none;animation:leave .45s ease-in forwards}
 @keyframes leave{from{opacity:0}to{opacity:1}}
+
+/* Doors scene fits in one screen: door size follows the window height so the whole scene shows without scrolling */
+.hall{--hd:88px;--dw:min(230px,38vw,calc((100svh - var(--hd) - 275px) / 2.08));min-height:calc(100svh - var(--hd));display:flex;flex-direction:column;padding-top:clamp(16px,3.5vh,48px)!important}
+.hall h1{font-size:clamp(32px,min(6.5vw,7vh),76px);margin:6px 0 10px}
+.hall .lead{margin-bottom:clamp(26px,5.5vh,60px)}
+.door,.caps span{width:var(--dw)}
+.caps{flex:1;padding:clamp(10px,2vh,20px) 0 clamp(14px,3vh,36px)}
+@media(max-width:820px){.hall{--hd:76px}}
+.plate{font-size:clamp(9px,calc(var(--dw) * .055),12px);padding:.55em 1.3em;letter-spacing:.14em}
