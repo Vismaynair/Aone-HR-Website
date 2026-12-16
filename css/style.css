@@ -502,3 +502,12 @@ header{view-transition-name:site-header}
 .arch::after{height:60px;background:linear-gradient(rgba(255,214,150,.55),rgba(255,214,150,.15) 60%,transparent);filter:blur(6px)}
 .door::before{top:-110px;height:95%;background:radial-gradient(ellipse 40% 45% at 50% 30%,rgba(255,255,255,.12),rgba(255,255,255,.035) 55%,transparent 78%)}
 .arch::after{clip-path:none;filter:none;left:-25%;right:-25%;height:70px;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,214,150,.5),rgba(255,214,150,.12) 55%,transparent 80%)}
+
+/* Doors page: dark header to match the dark hall (other pages keep the white header) */
+.doors-page header{background:#0d0d10;border-bottom-color:#1f1f25}
+.doors-page .nav img.lg{display:none}
+.doors-page .nav img.lw{display:block}
+.doors-page nav a:not(.btn){color:#fff}
+.doors-page nav a.on:not(.btn),.doors-page nav a:not(.btn):hover{color:#ff4a50}
+.doors-page #mb{color:#fff}
+@media(max-width:820px){.doors-page nav{background:#0d0d10;border-bottom-color:#1f1f25}}
