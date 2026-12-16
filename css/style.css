@@ -412,3 +412,7 @@ header{view-transition-name:site-header}
 /* Door colours match the logo exactly: navy #1b2b6b and red #d8232a */
 .front{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.16) 1px 2px,transparent 2px 6px),linear-gradient(90deg,#142257,#22368a 50%,#1b2b6b)}
 .door.seek .front{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.14) 1px 2px,transparent 2px 6px),linear-gradient(90deg,#b01c22,#d8232a 50%,#c41f26)}
+/* Raised outer border of each door is solid; the grooves sit only on the inner arched panel */
+.front{background:linear-gradient(90deg,#142257,#22368a 50%,#1b2b6b)}
+.door.seek .front{background:linear-gradient(90deg,#b01c22,#d8232a 50%,#c41f26)}
+.front::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.16) 1px 2px,transparent 2px 6px)}
